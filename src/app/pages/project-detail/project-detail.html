@@ -1,0 +1,61 @@
+@if (project(); as item) {
+  <section class="detail-hero">
+    <div class="container">
+      <a class="back-link" routerLink="/proyectos">← Volver a proyectos</a>
+      <div class="tags">
+        @for (tag of item.tags; track tag) {
+          <span class="tag">{{ tag }}</span>
+        }
+      </div>
+      <h1>{{ item.title }}</h1>
+      <p class="lead">{{ item.summary }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-grid">
+      <div>
+        <div class="cover">
+          <img [src]="item.coverImage" [alt]="item.title" />
+        </div>
+        <h2>Descripción del trabajo</h2>
+        <p class="description">{{ item.description }}</p>
+      </div>
+
+      <aside class="sidebar">
+        <h3>Ficha técnica</h3>
+        <dl class="specs">
+          <div>
+            <dt>Zona</dt>
+            <dd>{{ item.location }}</dd>
+          </div>
+          <div>
+            <dt>Año</dt>
+            <dd>{{ item.year }}</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>{{ item.status === 'completado' ? 'Completado' : 'En marcha' }}</dd>
+          </div>
+          @if (item.scope) {
+            <div>
+              <dt>Alcance</dt>
+              <dd>{{ item.scope }}</dd>
+            </div>
+          }
+        </dl>
+
+        <a class="cta-btn" [href]="whatsappUrl()" target="_blank" rel="noopener noreferrer">
+          Consultar por un trabajo similar
+        </a>
+        <a class="secondary-btn" routerLink="/contacto">Pedir presupuesto</a>
+      </aside>
+    </div>
+  </section>
+} @else {
+  <section class="not-found">
+    <h1>Proyecto no encontrado</h1>
+    <p>El enlace puede haber cambiado o el proyecto ya no está publicado.</p>
+    <a class="cta-btn" routerLink="/proyectos">Ver todos los proyectos</a>
+  </section>
+}

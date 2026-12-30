@@ -1,0 +1,36 @@
+<section class="page-header">
+  <div class="container">
+    <span class="eyebrow">Portfolio</span>
+    <h1>Proyectos realizados</h1>
+    <p>Obras e instalaciones ejecutadas en CABA y Gran Buenos Aires.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filters">
+      @for (cat of categories; track cat.id) {
+        <button
+          type="button"
+          class="filter-btn"
+          [class.is-active]="activeCategory() === cat.id"
+          (click)="setCategory(cat.id)"
+        >
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    @if (filteredProjects().length > 0) {
+      <div class="projects-grid">
+        @for (project of filteredProjects(); track project.id) {
+          <app-project-card [project]="project" />
+        }
+      </div>
+    } @else {
+      <p class="empty-state">
+        Todavía no cargamos obras en esta categoría. Probá con otro filtro.
+      </p>
+    }
+  </div>
+</section>

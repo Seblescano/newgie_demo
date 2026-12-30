@@ -1,0 +1,25 @@
+<article class="card">
+  <div class="card__media">
+    <img [src]="project().coverImage" [alt]="project().title" loading="lazy" />
+    <span class="card__badge">{{ project().location }}</span>
+  </div>
+
+  <div class="card__body">
+    <div class="card__tags">
+      @for (tag of project().tags; track tag) {
+        <span class="card__tag">{{ tag }}</span>
+      }
+    </div>
+
+    <h3 class="card__title">{{ project().title }}</h3>
+    <p class="card__summary">{{ project().summary }}</p>
+
+    @if (project().scope) {
+      <p class="card__scope">{{ project().scope }}</p>
+    }
+
+    <a class="card__link" [routerLink]="['/proyectos', project().slug]">
+      Ver proyecto →
+    </a>
+  </div>
+</article>

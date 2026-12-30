@@ -1,0 +1,141 @@
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="hero-badge">Electricistas matriculados · San Fernando, CABA y GBA</span>
+
+      <h1 class="hero-title">
+        Del diseño a la realidad, con <span class="text-cyan">rigor técnico</span> en cada detalle.
+      </h1>
+
+      <p class="hero-description">
+        Ejecutamos instalaciones eléctricas certificadas, remodelaciones hoteleras e industriales,
+        sanitarias y obras nuevas para empresas, arquitectos y particulares.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/contacto" class="btn-primary">Pedir cotización</a>
+        <a
+          href="https://wa.me/5491100000000"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+        >
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <img
+        src="images/imagen_principal.webp"
+        alt="Obra y construcción NewGie"
+        class="hero-image"
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- Ventajas -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Por qué elegirnos</span>
+      <h2>Compromiso técnico de principio a fin</h2>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <h3>Personal matriculado</h3>
+        <p>Ejecutamos bajo normativa vigente y entregamos certificaciones para comercios, industrias y viviendas.</p>
+      </article>
+      <article class="card">
+        <h3>Cumplimiento de plazos</h3>
+        <p>Planificamos cada etapa de obra para evitar demoras y coordinar sin fricciones con otros gremios.</p>
+      </article>
+      <article class="card">
+        <h3>Presupuestos claros</h3>
+        <p>Detallamos materiales, mano de obra y alcance antes de arrancar, sin sorpresas al final del trabajo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Servicios -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Servicios</span>
+      <h2>Soluciones integrales para obra y mantenimiento</h2>
+    </div>
+
+    <div class="grid-3">
+      @for (service of services(); track service.id) {
+        <article class="card">
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.shortDescription }}</p>
+  </article>
+}
+      
+    </div>
+  </div>
+</section>
+
+<!-- Proyectos destacados -->
+<section class="section">
+  <div class="container">
+    <div class="section-header row-between">
+      <div>
+        <span class="section-tag">Proyectos</span>
+        <h2>Obras recientes</h2>
+      </div>
+      <a routerLink="/proyectos" class="link-arrow">Ver todos los proyectos →</a>
+    </div>
+
+    <div class="grid-3">
+      @for (project of featuredProjects(); track project.slug) {
+        <app-project-card [project]="project" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Testimonios -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Clientes</span>
+      <h2>Lo que dicen quienes trabajan con nosotros</h2>
+    </div>
+
+    <div class="grid-2">
+      <blockquote class="testimonial-card">
+        <p>“Resolvieron toda la instalación eléctrica del local en tiempo récord y con documentación impecable.”</p>
+        <footer>Estudio de arquitectura · Zona Norte</footer>
+      </blockquote>
+      <blockquote class="testimonial-card">
+        <p>“Muy prolijos en obra, buena comunicación y cumplimiento total con el presupuesto acordado.”</p>
+        <footer>Administración hotelera · CABA</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container faq-container">
+    <div class="section-header">
+      <span class="section-tag">Preguntas frecuentes</span>
+      <h2>Dudas habituales antes de empezar</h2>
+    </div>
+
+    <div class="faq-list">
+      @for (faq of faqs(); track faq.question) {
+        <details class="faq-item">
+          <summary>{{ faq.question }}</summary>
+          <p>{{ faq.answer }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>

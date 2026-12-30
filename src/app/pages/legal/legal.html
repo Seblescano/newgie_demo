@@ -1,0 +1,36 @@
+<section class="page-header">
+  <div class="container">
+    <h1>{{ isPrivacy() ? 'Política de privacidad' : 'Términos de servicio' }}</h1>
+    <p>NewGie Construcciones e Instalaciones</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container legal-content">
+    @if (isPrivacy()) {
+      <p>
+        Los datos que compartís al comunicarte con NewGie (nombre, teléfono,
+        zona o detalles de tu proyecto) se utilizan únicamente para responder
+        tu consulta y elaborar presupuestos.
+      </p>
+      <p>
+        No vendemos ni cedemos tu información personal a terceros. Si querés
+        actualizar o eliminar tus datos de contacto, podés solicitarlo por
+        WhatsApp al +54 9 11 5103-5503.
+      </p>
+    } @else {
+      <p>
+        La información publicada en este sitio tiene carácter informativo sobre
+        los servicios de electricidad, sanitarias, remodelaciones y construcción
+        de NewGie en San Fernando, CABA y Gran Buenos Aires.
+      </p>
+      <p>
+        Los presupuestos, plazos y condiciones de garantía se definen por
+        escrito en cada cotización formal tras evaluar el alcance real de la
+        obra.
+      </p>
+    }
+
+    <a class="back-link" routerLink="/">← Volver al inicio</a>
+  </div>
+</section>

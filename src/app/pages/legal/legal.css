@@ -1,0 +1,45 @@
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.page-header {
+  background-color: var(--brand-black);
+  color: var(--brand-white);
+  padding: 3rem 1.25rem;
+  border-bottom: 2px solid var(--brand-cyan);
+}
+
+.page-header h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
+
+.page-header p {
+  margin: 0;
+  color: #a1a1aa;
+}
+
+.section {
+  padding: 3rem 1.25rem 4rem;
+}
+
+.legal-content p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0 0 1.15rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--brand-black);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--brand-cyan);
+  padding-bottom: 2px;
+}
+
+.back-link:hover {
+  color: var(--brand-cyan-hover);
+}

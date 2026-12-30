@@ -1,12 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Navbar } from './shared/components/navbar/navbar';
+import { Footer } from './shared/components/footer/footer';
+import { WhatsappFloat } from './shared/components/whatsapp-float/whatsapp-float';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, Navbar, Footer, WhatsappFloat],
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('newgie-demo');
-}
+export class App {}
