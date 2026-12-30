@@ -288,3 +288,32 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Cierre --- */
+.cta {
+  padding: 64px 0;
+  background-color: var(--brand-black);
+  color: var(--brand-white);
+  text-align: center;
+}
+
+.cta h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+}
+
+.cta p {
+  margin: 0 0 26px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.card .card-list {
+  margin: 16px 0 20px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.grid-2 > .card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}

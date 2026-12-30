@@ -30,6 +30,14 @@ export class DataService {
       icon: 'foundation',
     },
     {
+      id: 'sanitarias',
+      title: 'Instalaciones de agua y sanitarias',
+      shortDescription:
+        'Instalaciones de agua y sanitarias para obras nuevas, remodelaciones y mantenimiento.',
+      highlights: ['Obras nuevas', 'Remodelaciones', 'Mantenimiento'],
+      icon: 'plumbing',
+    },
+    {
       id: 'mantenimiento',
       title: 'Cuadrillas y mantenimiento continuo',
       shortDescription:

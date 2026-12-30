@@ -4,7 +4,7 @@
       <span class="hero-badge">Electricistas matriculados · San Fernando, CABA y GBA</span>
 
       <h1 class="hero-title">
-        Del diseño a la realidad, con <span class="text-cyan">rigor técnico</span> en cada detalle.
+        Instalaciones eléctricas y remodelaciones en <span class="text-cyan">CABA y GBA</span>
       </h1>
 
       <p class="hero-description">
@@ -15,7 +15,7 @@
       <div class="hero-actions">
         <a routerLink="/contacto" class="btn-primary">Pedir cotización</a>
         <a
-          href="https://wa.me/5491100000000"
+          [href]="whatsappUrl"
           target="_blank"
           rel="noopener noreferrer"
           class="btn-secondary"
@@ -36,8 +36,60 @@
   </div>
 </section>
 
-<!-- Ventajas -->
+<!-- Servicios -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Servicios</span>
+      <h2>Soluciones integrales para obra y mantenimiento</h2>
+    </div>
+
+    <div class="grid-2">
+      @for (service of services(); track service.id) {
+        <article class="card">
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.shortDescription }}</p>
+          <ul class="card-list">
+            @for (item of service.highlights; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+          <a
+            [href]="serviceWhatsappUrl(service.title)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-arrow"
+            [attr.aria-label]="'Cotizar ' + service.title + ' por WhatsApp'"
+          >
+            Cotizar este servicio
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Proyectos destacados -->
 <section class="section">
+  <div class="container">
+    <div class="section-header row-between">
+      <div>
+        <span class="section-tag">Proyectos</span>
+        <h2>Obras recientes</h2>
+      </div>
+      <a routerLink="/proyectos" class="link-arrow">Ver todos los proyectos →</a>
+    </div>
+
+    <div class="grid-3">
+      @for (project of featuredProjects().slice(0, 3); track project.slug) {
+        <app-project-card [project]="project" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Ventajas -->
+<section class="section section-alt">
   <div class="container">
     <div class="section-header">
       <span class="section-tag">Por qué elegirnos</span>
@@ -61,46 +113,7 @@
   </div>
 </section>
 
-<!-- Servicios -->
-<section class="section section-alt">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Servicios</span>
-      <h2>Soluciones integrales para obra y mantenimiento</h2>
-    </div>
-
-    <div class="grid-3">
-      @for (service of services(); track service.id) {
-        <article class="card">
-          <h3>{{ service.title }}</h3>
-          <p>{{ service.shortDescription }}</p>
-  </article>
-}
-      
-    </div>
-  </div>
-</section>
-
-<!-- Proyectos destacados -->
-<section class="section">
-  <div class="container">
-    <div class="section-header row-between">
-      <div>
-        <span class="section-tag">Proyectos</span>
-        <h2>Obras recientes</h2>
-      </div>
-      <a routerLink="/proyectos" class="link-arrow">Ver todos los proyectos →</a>
-    </div>
-
-    <div class="grid-3">
-      @for (project of featuredProjects(); track project.slug) {
-        <app-project-card [project]="project" />
-      }
-    </div>
-  </div>
-</section>
-
-<!-- Testimonios -->
+<!-- Testimonios: descomentar solo con reseñas reales
 <section class="section section-alt">
   <div class="container">
     <div class="section-header">
@@ -120,6 +133,7 @@
     </div>
   </div>
 </section>
+-->
 
 <!-- FAQ -->
 <section class="section">
@@ -137,5 +151,16 @@
         </details>
       }
     </div>
+  </div>
+</section>
+
+<!-- Cierre -->
+<section class="cta">
+  <div class="container cta-content">
+    <h2>¿Tenés una obra en mente?</h2>
+    <p>Contanos qué necesitás y coordinamos una revisión técnica.</p>
+    <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn-primary">
+      Pedir cotización por WhatsApp
+    </a>
   </div>
 </section>

@@ -21,6 +21,11 @@ export class Home {
     'https://wa.me/5491151035503?text=' +
     encodeURIComponent('Hola NewGie, quiero pedir una cotización para una obra.');
 
+  serviceWhatsappUrl(service: string): string {
+    const message = `Hola NewGie, quiero cotizar: ${service}.`;
+    return 'https://wa.me/5491151035503?text=' + encodeURIComponent(message);
+  }
+
   toggleFaq(index: number): void {
     this.openFaqIndex.update((current) => (current === index ? null : index));
   }
