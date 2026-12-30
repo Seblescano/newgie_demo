@@ -6,6 +6,14 @@ import { FaqItem, ServiceItem } from '../models/service.model';
 export class DataService {
   private readonly _services = signal<ServiceItem[]>([
     {
+      id: 'obras-nuevas',
+      title: 'Construcción de obras nuevas',
+      shortDescription:
+        'Ejecutamos edificaciones completas con materiales de primera línea y dirección técnica en obra.',
+      highlights: ['Documentación técnica', 'Control de calidad', 'CABA y GBA'],
+      icon: 'foundation',
+    },
+    {
       id: 'electricidad',
       title: 'Instalaciones eléctricas y tableros',
       shortDescription:
@@ -20,22 +28,6 @@ export class DataService {
         'Transformamos espacios existentes en ambientes funcionales, seguros y con terminaciones duraderas.',
       highlights: ['Hotelería y comercios', 'Sanitarias modernas', 'Plazos acordados'],
       icon: 'build',
-    },
-    {
-      id: 'obras-nuevas',
-      title: 'Construcción de obras nuevas',
-      shortDescription:
-        'Ejecutamos edificaciones completas con materiales de primera línea y dirección técnica en obra.',
-      highlights: ['Documentación técnica', 'Control de calidad', 'CABA y GBA'],
-      icon: 'foundation',
-    },
-    {
-      id: 'sanitarias',
-      title: 'Instalaciones de agua y sanitarias',
-      shortDescription:
-        'Instalaciones de agua y sanitarias para obras nuevas, remodelaciones y mantenimiento.',
-      highlights: ['Obras nuevas', 'Remodelaciones', 'Mantenimiento'],
-      icon: 'plumbing',
     },
     {
       id: 'mantenimiento',
