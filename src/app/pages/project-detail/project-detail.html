@@ -20,6 +20,17 @@
         </div>
         <h2>Descripción del trabajo</h2>
         <p class="description">{{ item.description }}</p>
+
+        @if (item.gallery.length) {
+          <h2>Galería</h2>
+          <div class="gallery">
+            @for (image of item.gallery; track image) {
+              <a [href]="image" target="_blank" rel="noopener">
+                <img [src]="image" [alt]="item.title + ', foto ' + ($index + 1)" loading="lazy" />
+              </a>
+            }
+          </div>
+        }
       </div>
 
       <aside class="sidebar">

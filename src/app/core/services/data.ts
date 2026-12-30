@@ -80,7 +80,7 @@ export class DataService {
       status: 'completado',
       year: 2025,
       scope: 'Instalaciones y terminaciones completas',
-      coverImage: '/images/projects/habitacion-doble/download.webp',
+      coverImage: '/images/projects/habitacion-doble/DOBLE01.webp',
       gallery: [
         '/images/projects/habitacion-doble/DOBLE02.webp',
         '/images/projects/habitacion-doble/DOBLE03.webp',
