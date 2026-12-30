@@ -80,8 +80,12 @@ export class DataService {
       status: 'completado',
       year: 2025,
       scope: 'Instalaciones y terminaciones completas',
-      coverImage: '/images/projects/habitacion-doble.webp',
-      gallery: [],
+      coverImage: '/images/projects/habitacion-doble/download.webp',
+      gallery: [
+        '/images/projects/habitacion-doble/DOBLE02.webp',
+        '/images/projects/habitacion-doble/DOBLE03.webp',
+        '/images/projects/habitacion-doble/DOBLE04.webp',
+      ],
       featured: true,
     },
     {
