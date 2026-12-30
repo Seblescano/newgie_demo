@@ -1,7 +1,9 @@
 <article class="card">
   <div class="card__media">
     <img [src]="project().coverImage" [alt]="project().title" loading="lazy" />
-    <span class="card__badge">{{ project().location }}</span>
+    @if (project().location) {
+      <span class="card__badge">{{ project().location }}</span>
+    }
   </div>
 
   <div class="card__body">

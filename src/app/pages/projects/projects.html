@@ -1,25 +1,34 @@
 <section class="page-header">
   <div class="container">
     <span class="eyebrow">Portfolio</span>
-    <h1>Proyectos realizados</h1>
-    <p>Obras e instalaciones ejecutadas en CABA y Gran Buenos Aires.</p>
+    <h1>Nuestros proyectos</h1>
+    <p>Trabajos realizados con precisión y dedicación en cada detalle constructivo, eléctrico y de infraestructura.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="filters">
-      @for (cat of categories; track cat.id) {
+      @for (cat of categories; track cat) {
         <button
           type="button"
           class="filter-btn"
-          [class.is-active]="activeCategory() === cat.id"
-          (click)="setCategory(cat.id)"
+          [class.is-active]="activeCategory() === cat"
+          (click)="setCategory(cat)"
         >
-          {{ cat.label }}
+          {{ cat }}
         </button>
       }
     </div>
+
+    <input
+      #box
+      type="search"
+      class="search"
+      placeholder="Buscar proyecto..."
+      aria-label="Buscar proyecto"
+      (input)="search.set(box.value)"
+    />
 
     @if (filteredProjects().length > 0) {
       <div class="projects-grid">
@@ -29,7 +38,7 @@
       </div>
     } @else {
       <p class="empty-state">
-        Todavía no cargamos obras en esta categoría. Probá con otro filtro.
+        No encontramos proyectos. Probá con otro filtro o búsqueda.
       </p>
     }
   </div>

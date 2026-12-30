@@ -1,9 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { DataService } from '../../core/services/data';
-import { Project } from '../../core/models/project.model';
 import { ProjectCard } from '../../shared/components/project-card/project-card';
-
-type CategoryFilter = 'todos' | Project['category'];
 
 @Component({
   selector: 'app-projects',
@@ -14,26 +11,27 @@ type CategoryFilter = 'todos' | Project['category'];
 export class Projects {
   private readonly dataService = inject(DataService);
 
-  readonly activeCategory = signal<CategoryFilter>('todos');
+  readonly activeCategory = signal('Todos');
+  readonly search = signal('');
 
-  readonly categories: { id: CategoryFilter; label: string }[] = [
-    { id: 'todos', label: 'Todos' },
-    { id: 'hoteleria', label: 'Hotelería' },
-    { id: 'iluminacion', label: 'Iluminación' },
-    { id: 'cocinas', label: 'Cocinas' },
-    { id: 'residencial', label: 'Residencial' },
-    { id: 'industrial', label: 'Industrial' },
+  readonly categories = [
+    'Todos',
+    'Remodelación',
+    'Seguridad',
+    'Instalación eléctrica',
+    'Emergencias',
   ];
 
   readonly filteredProjects = computed(() => {
     const category = this.activeCategory();
-    const all = this.dataService.projects();
-    return category === 'todos'
-      ? all
-      : all.filter((project) => project.category === category);
+    const text = this.search().trim().toLowerCase();
+    return this.dataService
+      .projects()
+      .filter((p) => category === 'Todos' || p.tags.includes(category))
+      .filter((p) => p.title.toLowerCase().includes(text));
   });
 
-  setCategory(category: CategoryFilter): void {
+  setCategory(category: string): void {
     this.activeCategory.set(category);
   }
 }

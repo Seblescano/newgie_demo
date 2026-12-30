@@ -36,22 +36,28 @@
       <aside class="sidebar">
         <h3>Ficha técnica</h3>
         <dl class="specs">
-          <div>
-            <dt>Zona</dt>
-            <dd>{{ item.location }}</dd>
-          </div>
-          <div>
-            <dt>Año</dt>
-            <dd>{{ item.year }}</dd>
-          </div>
-          <div>
-            <dt>Estado</dt>
-            <dd>{{ item.status === 'completado' ? 'Completado' : 'En marcha' }}</dd>
-          </div>
           @if (item.scope) {
             <div>
-              <dt>Alcance</dt>
+              <dt>Servicios</dt>
               <dd>{{ item.scope }}</dd>
+            </div>
+          }
+          @if (item.duration) {
+            <div>
+              <dt>Duración</dt>
+              <dd>{{ item.duration }}</dd>
+            </div>
+          }
+          @if (item.location) {
+            <div>
+              <dt>Ubicación</dt>
+              <dd>{{ item.location }}</dd>
+            </div>
+          }
+          @if (item.type) {
+            <div>
+              <dt>Tipo</dt>
+              <dd>{{ item.type }}</dd>
             </div>
           }
         </dl>
