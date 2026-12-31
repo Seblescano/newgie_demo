@@ -37,6 +37,7 @@
       @for (c of caminos; track c.id) {
         <article class="camino" appReveal>
           <img [src]="'/images/propuesta/' + c.id + '.webp'" [alt]="'Trabajo de NewGie: ' + c.titulo" loading="lazy" />
+          <div>
           <span class="antetitulo">0{{ $index + 1 }} · {{ c.etiqueta }}</span>
           <h3>{{ c.titulo }}</h3>
           <ul>
@@ -45,6 +46,7 @@
             }
           </ul>
           <a class="enlace" [href]="whatsapp(c.mensaje)" target="_blank" rel="noopener noreferrer">{{ c.boton }} →</a>
+          </div>
         </article>
       }
     </div>
@@ -52,71 +54,60 @@
 </section>
 
 <section class="caso" id="atlantida">
-  <div class="ancho">
-    <span class="antetitulo">Caso destacado</span>
-    <h2>Gran Atlántida</h2>
-    <p class="bajada">
-      Recuperar y actualizar distintos sectores, combinando la identidad existente con soluciones
-      constructivas adaptadas a las necesidades actuales.
-    </p>
-
-    <dl class="datos" appReveal>
-      <div><dt>Ubicación</dt><dd>Azopardo y México</dd></div>
-      <div><dt>Duración</dt><dd>1 año</dd></div>
-      <div><dt>Tipo</dt><dd>Departamentos y áreas comunes</dd></div>
-    </dl>
-
-    <div class="caso-grid">
-      <figure appReveal>
-        <img src="/images/projects/frente.jpeg" alt="Render del frente de la torre Gran Atlántida" loading="lazy" />
-        <figcaption>Render del proyecto</figcaption>
-      </figure>
-      <div>
-        <h3>Qué hicimos</h3>
-        <ol class="rubros">
-          @for (r of rubros; track r) {
-            <li appReveal>{{ r }}</li>
-          }
-        </ol>
-        <a class="boton" [href]="whatsapp('Hola NewGie, vi Gran Atlántida y quiero consultar por una obra similar.')" target="_blank" rel="noopener noreferrer">
-          Quiero una obra así
-        </a>
+  <div class="ancho caso-grid">
+    <figure class="principal">
+      <img src="/images/projects/frente.jpeg" alt="Render del frente de la torre Gran Atlántida" loading="lazy" />
+    </figure>
+    <div>
+      <span class="antetitulo">Caso destacado · Renders del proyecto</span>
+      <h2>Gran Atlántida</h2>
+      <p class="bajada">
+        Recuperar y actualizar distintos sectores, combinando la identidad existente con soluciones
+        constructivas adaptadas a las necesidades actuales.
+      </p>
+      <dl class="datos">
+        <div><dt>Ubicación</dt><dd>Azopardo y México</dd></div>
+        <div><dt>Duración</dt><dd>1 año</dd></div>
+        <div><dt>Tipo</dt><dd>Departamentos y áreas comunes</dd></div>
+      </dl>
+      <ul class="rubros">
+        @for (r of rubros; track r) {
+          <li>{{ r }}</li>
+        }
+      </ul>
+      <div class="renders">
+          <figure>
+            <img src="/images/projects/interior.jpeg" alt="Render del hall con vitral" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="/images/projects/torre-atlantida-01.webp" alt="Render del patio interior" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="/images/projects/torre-atlantida-02.webp" alt="Render de la fachada" loading="lazy" />
+          </figure>
       </div>
-    </div>
-
-    <div class="renders">
-      <figure appReveal>
-        <img src="/images/projects/interior.jpeg" alt="Render del hall con vitral" loading="lazy" />
-        <figcaption>Render del proyecto</figcaption>
-      </figure>
-      <figure appReveal>
-        <img src="/images/projects/torre-atlantida-01.webp" alt="Render del patio interior" loading="lazy" />
-        <figcaption>Render del proyecto</figcaption>
-      </figure>
-      <figure appReveal>
-        <img src="/images/projects/torre-atlantida-02.webp" alt="Render de la fachada" loading="lazy" />
-        <figcaption>Render del proyecto</figcaption>
-      </figure>
+      <a class="boton" [href]="whatsapp('Hola NewGie, vi Gran Atlántida y quiero consultar por una obra similar.')" target="_blank" rel="noopener noreferrer">
+        Quiero una obra así
+      </a>
     </div>
   </div>
 </section>
 
 <section class="obras" id="obras">
   <div class="ancho">
-    <span class="antetitulo">Proyectos seleccionados</span>
+    <span class="antetitulo">Proyectos</span>
     <h2>Obras que hablan.</h2>
-    @for (obra of obras(); track obra.slug) {
-      <article class="obra" appReveal>
-        <img [src]="portadas[obra.slug] ?? obra.coverImage" [alt]="obra.title" loading="lazy" />
-        <div>
-          <span class="numero">0{{ $index + 1 }}</span>
+    <div class="grilla">
+      @for (obra of obras(); track obra.slug) {
+        <a class="obra" [routerLink]="['/proyectos', obra.slug]">
+          <img [src]="portadas[obra.slug] ?? obra.coverImage" [alt]="obra.title" loading="lazy" />
           <h3>{{ obra.title }}</h3>
-          <p>{{ obra.description }}</p>
-          <a class="enlace" [routerLink]="['/proyectos', obra.slug]">Ver la obra →</a>
-        </div>
-      </article>
-    }
-    <a class="boton azul" routerLink="/proyectos">Ver todos los proyectos</a>
+        </a>
+      }
+      <a class="obra mas" [href]="whatsapp('Hola NewGie, vi sus obras y quiero consultar por: ')" target="_blank" rel="noopener noreferrer">
+        ¿Tenés una obra? Escribinos →
+      </a>
+    </div>
   </div>
 </section>
 

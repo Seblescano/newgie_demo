@@ -34,22 +34,13 @@ export class Propuesta {
     },
   ];
 
-  private readonly slugs = [
-    'habitacion-singular-hotel',
-    'instalacion-luces-colgantes',
-    'caneria-iluminacion-daisa',
-    'equipamiento-cocina',
-  ];
-
   /** Versiones retocadas, solo para las portadas. */
   readonly portadas: Record<string, string> = {
     'instalacion-luces-colgantes': '/images/propuesta/colgantes.webp',
     'caneria-iluminacion-daisa': '/images/propuesta/daisa.webp',
   };
 
-  readonly obras = computed(() =>
-    this.slugs.flatMap((slug) => this.data.projects().filter((p) => p.slug === slug))
-  );
+  readonly obras = computed(() => this.data.projects());
 
   readonly rubros = [
     'Instalaciones eléctricas',
