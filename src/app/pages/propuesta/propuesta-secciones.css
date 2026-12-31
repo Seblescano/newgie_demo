@@ -1,7 +1,7 @@
 
-.ancho { max-width: 1240px; margin: 0 auto; padding: 44px 24px; }
-section[id] { scroll-margin-top: 0; }
-.caminos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.ancho { max-width: 1240px; margin: 0 auto; padding: 72px 24px; }
+section[id] { scroll-margin-top: 68px; }
+.caminos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 32px; }
 .camino { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; background: var(--gris); }
 .camino img { width: 100%; height: 100%; min-height: 250px; object-fit: cover; }
 .camino:first-child img { object-position: center 72%; }
@@ -12,7 +12,7 @@ h3 { font-size: 1.4rem; }
 .enlace { color: var(--azul); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--cian); }
 .caso { background: var(--azul); color: #fff; }
 .caso .antetitulo { color: var(--cian); }
-.caso-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; }
+.caso-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; }
 figure { margin: 0; }
 figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .principal { position: relative; min-height: 420px; }
@@ -40,7 +40,7 @@ dd { margin: 2px 0 0; font: 500 1.1rem Jost, sans-serif; }
 .renders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
 .renders figure { aspect-ratio: 4 / 3; }
 .caso .boton { background: #fff; color: var(--azul); }
-.grilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+.grilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 32px; }
 .obra { display: flex; flex-direction: column; background: var(--gris); color: var(--azul); text-decoration: none; }
 .obra img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .obra h3 { font-size: 0.95rem; line-height: 1.25; letter-spacing: 0; padding: 8px 10px; }
@@ -58,22 +58,22 @@ dd { margin: 2px 0 0; font: 500 1.1rem Jost, sans-serif; }
 .pasos ol {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 28px;
   list-style: none;
   padding: 0;
-  margin: 20px 0 0;
+  margin: 32px 0 0;
 }
 .pasos li { border-top: 1px solid var(--azul); padding-top: 10px; }
 .pasos h3 { font-size: 1.15rem; }
 .pasos p { color: var(--texto); margin: 6px 0 0; font-size: 0.95rem; }
 .resenas { border-top: 1px solid #dde2e6; }
 .resenas p { margin: 4px 0; }
-.resenas-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0; }
+.resenas-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 28px 0; }
 .resena { background: #fff; padding: 16px; font-size: 0.9rem; }
 .resena span, .resenas h2 span { color: #e3a008; }
 blockquote { margin: 8px 0; line-height: 1.4; }
 .resena figcaption { font-weight: 700; }
-.cierre { background: var(--azul); color: #fff; text-align: center; padding: 48px 24px; }
+.cierre { background: var(--azul); color: #fff; text-align: center; padding: 72px 24px; }
 .cierre h2 { margin: 0 auto 20px; }
 .cierre .enlace { color: #fff; font-size: 0.9rem; }
 @media (max-width: 1000px) {
@@ -83,8 +83,8 @@ blockquote { margin: 8px 0; line-height: 1.4; }
   .principal { min-height: 320px; }
 }
 @media (max-width: 700px) {
-  .ancho { padding: 32px 16px; }
+  .ancho { padding: 48px 18px; }
   .camino { grid-template-columns: 2fr 3fr; gap: 12px; }
   .camino > div { padding: 12px 10px 12px 0; }
-  .grilla, .pasos ol { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .grilla, .pasos ol { grid-template-columns: repeat(2, 1fr); gap: 14px; }
 }

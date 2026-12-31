@@ -25,7 +25,7 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   min-height: max(640px, 100svh);
   color: #fff;
   background: var(--azul);
@@ -44,13 +44,20 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
   inset: 0;
   background: linear-gradient(rgb(13 28 40 / 0.65), rgb(13 28 40 / 0.2) 40%, rgb(13 28 40 / 0.9));
 }
-.top, .hero-texto { position: relative; z-index: 1; }
+.hero-texto { position: relative; z-index: 1; padding-top: 110px; }
 .top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--azul);
+  color: #fff;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px clamp(20px, 4vw, 48px);
-  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+  padding: 12px clamp(16px, 4vw, 48px);
 }
 .marca {
   display: flex;
