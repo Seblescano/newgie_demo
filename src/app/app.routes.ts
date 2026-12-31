@@ -46,6 +46,12 @@ export const routes: Routes = [
       import('./pages/legal/legal').then((m) => m.Legal),
   },
 
+  {
+    path: 'propuesta',
+    title: 'Propuesta | NewGie',
+    loadComponent: () => import('./pages/propuesta/propuesta').then((m) => m.Propuesta),
+  },
+
   // Redirecciones desde las URLs anteriores
   { path: 'about', redirectTo: 'nosotros', pathMatch: 'full' },
   { path: 'projects', redirectTo: 'proyectos', pathMatch: 'full' },

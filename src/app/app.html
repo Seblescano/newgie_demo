@@ -1,8 +1,12 @@
-<app-navbar />
+@if (!esPropuesta()) {
+  <app-navbar />
+}
 
 <main>
   <router-outlet />
 </main>
 
-<app-footer />
-<app-whatsapp-float />
+@if (!esPropuesta()) {
+  <app-footer />
+  <app-whatsapp-float />
+}

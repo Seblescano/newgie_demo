@@ -1,0 +1,84 @@
+.ancho { max-width: 1140px; margin: 0 auto; padding: 80px 24px; }
+section[id] { scroll-margin-top: 60px; }
+.caso { background: var(--tinta); color: #fff; }
+.caso h2 { margin: 16px 0; font-size: clamp(3rem, 10vw, 8rem); }
+.bajada { max-width: 620px; font-size: 1.2rem; color: #cfd8da; }
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  border-block: 1px solid #2b383d;
+  padding: 24px 0;
+  margin: 32px 0;
+}
+dt { color: var(--cian); text-transform: uppercase; font-size: 0.8rem; }
+dd { margin: 4px 0 0; font-size: 1.3rem; font-weight: 700; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.caso figure { position: relative; }
+.caso figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: rgb(0 0 0 / 0.7);
+  padding: 4px 10px;
+  font-size: 0.75rem;
+}
+.caso-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
+.caso h3 { font-size: 2rem; }
+.rubros { padding: 0; list-style: none; counter-reset: r; margin-bottom: 28px; }
+.rubros li {
+  counter-increment: r;
+  display: flex;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid #2b383d;
+  font-size: 1.15rem;
+}
+.rubros li::before { content: '0' counter(r); color: var(--cian); font-weight: 800; }
+.renders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 40px; }
+.renders figure { aspect-ratio: 4 / 5; }
+.obra {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 56px;
+}
+.obra:nth-of-type(even) img { order: 2; }
+.obra img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.obra h3 { font-size: 2.2rem; margin: 8px 0; }
+.numero { color: #0a7f7a; font-weight: 800; }
+.enlace { color: inherit; font-weight: 700; }
+.obras .boton { margin-top: 56px; }
+.pasos { background: var(--cian); }
+.pasos ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+}
+.pasos li { border-top: 3px solid var(--tinta); padding-top: 16px; }
+.pasos h3 { font-size: 1.8rem; }
+.resenas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+}
+.resena { background: #fff; padding: 24px; }
+.resena span, .resenas h2 span { color: #e3a008; }
+blockquote { margin: 12px 0; font-size: 1.1rem; }
+.resena figcaption { font-weight: 700; }
+.cierre { background: var(--tinta); color: #fff; text-align: center; padding: 80px 24px; }
+.cierre h2 { margin-bottom: 28px; }
+.cierre .enlace { font-size: 0.9rem; }
+@media (max-width: 800px) {
+  .ancho { padding: 56px 20px; }
+  .caso-grid, .obra, .pasos ol { grid-template-columns: 1fr; }
+  .renders { grid-template-columns: 1fr; }
+  .obra { gap: 16px; }
+  .obra:nth-of-type(even) img { order: 0; }
+}
