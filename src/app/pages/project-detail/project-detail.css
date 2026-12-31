@@ -143,7 +143,7 @@
 }
 
 .secondary-btn:hover {
-  background-color: var(--primary-hover);
+  background-color: #27272a;
 }
 
 .not-found {
