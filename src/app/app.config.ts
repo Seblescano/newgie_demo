@@ -23,6 +23,9 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
       withViewTransitions({
         onViewTransitionCreated: ({ transition }) => {
+          // El navegador aborta la animación si la pestaña queda oculta; no es un fallo
+          transition.ready.catch(() => {});
+
           const router = inject(Router);
           const targetUrl = router.currentNavigation()?.finalUrl;
 
