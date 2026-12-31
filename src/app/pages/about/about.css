@@ -154,3 +154,31 @@
     grid-template-columns: 1fr;
   }
 }
+.about-stats {
+  padding: 3rem 1.25rem;
+  background: var(--surface);
+  text-align: center;
+}
+
+.about-stats dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4rem;
+  margin: 2rem 0 0;
+}
+
+.about-stats dl div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.about-stats dd {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.about-stats dt {
+  color: var(--muted);
+}
