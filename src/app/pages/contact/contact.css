@@ -36,7 +36,7 @@
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 2.5rem;
   align-items: start;
 }
@@ -164,7 +164,7 @@
 @media (max-width: 768px) {
   .contact-grid,
   .field-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -43,3 +43,7 @@
 .back-link:hover {
   color: var(--brand-cyan-hover);
 }
+.legal-content h2 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.15rem;
+}
