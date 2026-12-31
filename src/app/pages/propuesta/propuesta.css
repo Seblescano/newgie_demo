@@ -57,27 +57,11 @@ nav button {
 .intro h1 { font-size: clamp(2.8rem, 9vw, 7.5rem); }
 .intro p { font-size: 1.2rem; margin: 16px 0 0; }
 .caminos { display: grid; grid-template-columns: 1fr 1fr; }
-.camino {
-  position: relative;
-  min-height: 620px;
-  display: flex;
-  align-items: flex-end;
-  color: #fff;
-  overflow: hidden;
-}
-.camino > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.camino-texto {
-  position: relative;
-  width: 100%;
-  padding: 120px 32px 32px;
-  background: linear-gradient(transparent, rgb(5 10 12 / 0.94) 38%);
-}
+.caminos { gap: 4px; background: var(--tinta); }
+.camino { display: flex; flex-direction: column; color: #fff; }
+.camino > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.camino:first-child > img { object-position: center 72%; }
+.camino-texto { padding: 28px 32px 36px; }
 .camino h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); margin: 14px 0 8px; }
 .camino ul { padding-left: 18px; margin: 0 0 22px; line-height: 1.8; }
 .chip {
@@ -102,5 +86,4 @@ nav button {
   nav { display: none; }
   .intro h1 br { display: none; }
   .caminos { grid-template-columns: 1fr; }
-  .camino { min-height: 540px; }
 }

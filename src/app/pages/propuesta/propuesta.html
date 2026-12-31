@@ -89,7 +89,7 @@
     <h2>Obras que hablan</h2>
     @for (obra of obras(); track obra.slug) {
       <article class="obra" appReveal>
-        <img [src]="obra.coverImage" [alt]="obra.title" loading="lazy" />
+        <img [src]="portadas[obra.slug] ?? obra.coverImage" [alt]="obra.title" loading="lazy" />
         <div>
           <span class="numero">0{{ $index + 1 }}</span>
           <h3>{{ obra.title }}</h3>
