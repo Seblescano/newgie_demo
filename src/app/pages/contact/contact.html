@@ -69,6 +69,14 @@
         ></textarea>
       </div>
 
+      <label class="consent">
+        <input type="checkbox" name="accepted" [(ngModel)]="accepted" required />
+        <span>
+          Acepto los <a routerLink="/terminos">términos</a> y el
+          <a routerLink="/politica-de-privacidad">tratamiento de mis datos</a>.
+        </span>
+      </label>
+
       <button class="submit-btn" type="submit" [disabled]="quoteForm.invalid">
         Enviar consulta por WhatsApp
       </button>
@@ -89,8 +97,12 @@
           <a href="tel:+5491151035503">+54 9 11 5103-5503</a>
         </li>
         <li>
-          <span class="label">Base operativa</span>
-          <span>San Fernando, Buenos Aires</span>
+          <span class="label">Correo</span>
+          <a href="mailto:newgieinstalaciones@gmail.com">newgieinstalaciones@gmail.com</a>
+        </li>
+        <li>
+          <span class="label">Ubicación</span>
+          <span>3 de Febrero 14, San Fernando, Buenos Aires</span>
         </li>
         <li>
           <span class="label">Cobertura</span>
@@ -98,5 +110,17 @@
         </li>
       </ul>
     </aside>
+  </div>
+</section>
+
+<section class="map-section">
+  <div class="container">
+    <h2>Dónde nos encontrás</h2>
+    <iframe
+      title="Mapa de NewGie en San Fernando"
+      src="https://www.google.com/maps?q=3+de+Febrero+14,+San+Fernando,+Buenos+Aires&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
   </div>
 </section>

@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-contact',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './contact.html',
   styleUrl: './contact.css',
 })
@@ -13,6 +14,7 @@ export class Contact {
   zone = '';
   service = 'Instalaciones eléctricas y tableros';
   message = '';
+  accepted = false;
 
   readonly submitted = signal(false);
 
@@ -25,7 +27,7 @@ export class Contact {
   ];
 
   sendViaWhatsApp(): void {
-    if (!this.name.trim() || !this.message.trim()) {
+    if (!this.name.trim() || !this.message.trim() || !this.accepted) {
       return;
     }
 

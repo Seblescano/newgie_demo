@@ -90,6 +90,8 @@ export class DataService {
       coverImage: '/images/projects/frente.jpeg',
       gallery: [
         '/images/projects/interior.jpeg',
+        '/images/projects/torre-atlantida-01.webp',
+        '/images/projects/torre-atlantida-02.webp',
       ],
       featured: false,
     },
@@ -212,7 +214,6 @@ export class DataService {
       coverImage: '/images/projects/COCINA01.jpeg',
       gallery: [
         '/images/projects/COCINA02.jpeg',
-        '/images/projects/COCINA03.jpeg',
       ],
       featured: false,
     },
