@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/directives/reveal';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DataService } from '../../core/services/data';
@@ -5,7 +6,7 @@ import { ProjectCard } from '../../shared/components/project-card/project-card';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ProjectCard],
+  imports: [Reveal, RouterLink, ProjectCard],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

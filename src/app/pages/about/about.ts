@@ -1,9 +1,10 @@
+import { Reveal } from '../../shared/directives/reveal';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-about',
-  imports: [RouterLink],
+  imports: [Reveal, RouterLink],
   templateUrl: './about.html',
   styleUrl: './about.css',
 })

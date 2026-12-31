@@ -133,3 +133,22 @@ main {
     opacity: 1;
   }
 }
+
+/* Respuesta al tocar en pantallas táctiles */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  app-project-card {
+    display: block;
+  }
+
+  button:active,
+  app-project-card:active,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .cta-btn:active,
+  .secondary-btn:active,
+  .nav-cta:active,
+  .link-arrow:active,
+  .wa-float:active {
+    scale: 0.96;
+  }
+}

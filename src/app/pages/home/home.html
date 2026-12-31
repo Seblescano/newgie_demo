@@ -39,12 +39,12 @@
 <!-- Números -->
 <section class="stats">
   <div class="container stats-layout">
-    <div class="stats-intro">
+    <div appReveal class="stats-intro">
       <h2>Nuestros números hablan de excelencia</h2>
       <p>Cada proyecto se ejecuta con rigor técnico, desde la planificación hasta la entrega.</p>
     </div>
 
-    <dl class="stats-list">
+    <dl appReveal class="stats-list">
       <div>
         <dt>proyectos completados</dt>
         <dd>12</dd>
@@ -64,14 +64,14 @@
 <!-- Servicios -->
 <section class="section section-alt">
   <div class="container">
-    <div class="section-header">
+    <div appReveal class="section-header">
       <span class="section-tag">Servicios</span>
       <h2>Soluciones integrales para obra y mantenimiento</h2>
     </div>
 
     <div class="grid-2">
       @for (service of services(); track service.id) {
-        <article class="card">
+        <article appReveal class="card">
           <h3>{{ service.title }}</h3>
           <p>{{ service.shortDescription }}</p>
           <ul class="card-list">
@@ -97,7 +97,7 @@
 <!-- Proyectos destacados -->
 <section class="section">
   <div class="container">
-    <div class="section-header row-between">
+    <div appReveal class="section-header row-between">
       <div>
         <span class="section-tag">Proyectos</span>
         <h2>Obras recientes</h2>
@@ -107,7 +107,7 @@
 
     <div class="grid-3">
       @for (project of featuredProjects().slice(0, 3); track project.slug) {
-        <app-project-card [project]="project" />
+        <app-project-card appReveal [project]="project" />
       }
     </div>
   </div>
@@ -116,21 +116,21 @@
 <!-- Ventajas -->
 <section class="section section-alt">
   <div class="container">
-    <div class="section-header">
+    <div appReveal class="section-header">
       <span class="section-tag">Por qué elegirnos</span>
       <h2>Compromiso técnico de principio a fin</h2>
     </div>
 
     <div class="grid-3">
-      <article class="card">
+      <article appReveal class="card">
         <h3>Personal matriculado</h3>
         <p>Ejecutamos bajo normativa vigente y entregamos certificaciones para comercios, industrias y viviendas.</p>
       </article>
-      <article class="card">
+      <article appReveal class="card">
         <h3>Cumplimiento de plazos</h3>
         <p>Planificamos cada etapa de obra para evitar demoras y coordinar sin fricciones con otros gremios.</p>
       </article>
-      <article class="card">
+      <article appReveal class="card">
         <h3>Presupuestos claros</h3>
         <p>Detallamos materiales, mano de obra y alcance antes de arrancar, sin sorpresas al final del trabajo.</p>
       </article>
@@ -141,14 +141,14 @@
 <!-- FAQ -->
 <section class="section">
   <div class="container faq-container">
-    <div class="section-header">
+    <div appReveal class="section-header">
       <span class="section-tag">Preguntas frecuentes</span>
       <h2>Dudas habituales antes de empezar</h2>
     </div>
 
     <div class="faq-list">
       @for (faq of faqs(); track faq.question) {
-        <details class="faq-item">
+        <details appReveal class="faq-item">
           <summary>{{ faq.question }}</summary>
           <p>{{ faq.answer }}</p>
         </details>
@@ -159,7 +159,7 @@
 
 <!-- Cierre -->
 <section class="cta">
-  <div class="container cta-content">
+  <div appReveal class="container cta-content">
     <h2>¿Tenés una obra en mente?</h2>
     <p>Contanos qué necesitás y coordinamos una revisión técnica.</p>
     <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn-primary">

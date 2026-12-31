@@ -1,10 +1,11 @@
+import { Reveal } from '../../shared/directives/reveal';
 import { Component, computed, inject, signal } from '@angular/core';
 import { DataService } from '../../core/services/data';
 import { ProjectCard } from '../../shared/components/project-card/project-card';
 
 @Component({
   selector: 'app-projects',
-  imports: [ProjectCard],
+  imports: [Reveal, ProjectCard],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
 })

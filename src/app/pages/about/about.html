@@ -11,7 +11,7 @@
 
 <section class="section">
   <div class="container about-grid">
-    <div class="about-copy">
+    <div appReveal class="about-copy">
       <h2>Nuestra historia y propósito</h2>
       <p>
         NewGie nace con la determinación de construir con honestidad y rigor
@@ -36,7 +36,7 @@
 
     <div class="pillars">
       @for (pillar of pillars; track pillar.title) {
-        <article class="pillar-card">
+        <article appReveal class="pillar-card">
           <h3>{{ pillar.title }}</h3>
           <p>{{ pillar.description }}</p>
         </article>
@@ -45,7 +45,7 @@
   </div>
 </section>
 
-<section class="about-stats">
+<section appReveal class="about-stats">
   <div class="container">
     <h2>Lo que hemos construido en poco tiempo habla por sí solo</h2>
     <dl>
@@ -62,7 +62,7 @@
 </section>
 
 <section class="about-cta">
-  <div class="container about-cta__row">
+  <div appReveal class="container about-cta__row">
     <div>
       <h2>¿Tenés un proyecto en mente?</h2>
       <p>Contanos el alcance y coordinamos una revisión técnica.</p>
