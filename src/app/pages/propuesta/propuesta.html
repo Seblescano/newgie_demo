@@ -1,42 +1,59 @@
-<header class="top">
-  <a class="marca" routerLink="/propuesta">
-    <img src="/images/newgie_icon.webp" alt="" width="32" height="32" />
-    NewGie
-  </a>
-  <nav aria-label="Secciones">
-    <button type="button" (click)="ir('atlantida')">Caso destacado</button>
-    <button type="button" (click)="ir('obras')">Obras</button>
-    <button type="button" (click)="ir('resenas')">Reseñas</button>
-  </nav>
-  <a class="top-cta" [href]="whatsapp()" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-</header>
+<section class="hero">
+  <img class="hero-foto" src="/images/propuesta/portada.webp" alt="Render de la torre Gran Atlántida" />
+  <header class="top">
+    <a class="marca" routerLink="/propuesta">
+      <img src="/images/newgie_icon.webp" alt="" width="34" height="34" />
+      NewGie
+    </a>
+    <nav aria-label="Secciones">
+      <button type="button" (click)="ir('servicios')">Servicios</button>
+      <button type="button" (click)="ir('obras')">Obras</button>
+      <button type="button" (click)="ir('resenas')">Reseñas</button>
+    </nav>
+    <a class="telefono" [href]="whatsapp()" target="_blank" rel="noopener noreferrer">11 5103-5503</a>
+  </header>
 
-<section class="intro">
-  <h1>Del enchufe que falla <br />al edificio entero.</h1>
-  <p>Electricistas matriculados y constructores en CABA y GBA. Elegí tu camino.</p>
+  <div class="hero-texto">
+    <h1>Electricidad y obra, bien hechas.</h1>
+    <div class="hero-fila">
+      <p>Instalaciones, remodelaciones y obras nuevas para casas, hoteles y edificios en CABA y GBA.</p>
+      <div class="hero-botones">
+        <a class="boton claro" [href]="whatsapp('Hola NewGie, quiero empezar un proyecto: ')" target="_blank" rel="noopener noreferrer">Empezar un proyecto</a>
+        <button type="button" class="boton borde" (click)="ir('obras')">Ver obras</button>
+      </div>
+    </div>
+    <div class="hero-pie">
+      <a [href]="googleUrl" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">★★★★★</span> 5,0 en Google · 5 reseñas</a>
+      <span><strong>Gran Atlántida</strong> · Render del proyecto</span>
+    </div>
+  </div>
 </section>
 
-<section class="caminos">
-  @for (c of caminos; track c.id) {
-    <article class="camino">
-      <img [src]="'/images/propuesta/' + c.id + '.webp'" [alt]="'Trabajo de NewGie: ' + c.titulo" />
-      <div class="camino-texto">
-        <span class="chip">{{ c.etiqueta }}</span>
-        <h2>{{ c.titulo }}</h2>
-        <ul>
-          @for (item of c.items; track item) {
-            <li>{{ item }}</li>
-          }
-        </ul>
-        <a class="boton" [href]="whatsapp(c.mensaje)" target="_blank" rel="noopener noreferrer">{{ c.boton }}</a>
-      </div>
-    </article>
-  }
+<section class="servicios" id="servicios">
+  <div class="ancho">
+    <span class="antetitulo">Qué hacemos</span>
+    <h2>Del arreglo puntual a la obra completa.</h2>
+    <div class="caminos">
+      @for (c of caminos; track c.id) {
+        <article class="camino" appReveal>
+          <img [src]="'/images/propuesta/' + c.id + '.webp'" [alt]="'Trabajo de NewGie: ' + c.titulo" loading="lazy" />
+          <span class="antetitulo">0{{ $index + 1 }} · {{ c.etiqueta }}</span>
+          <h3>{{ c.titulo }}</h3>
+          <ul>
+            @for (item of c.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+          <a class="enlace" [href]="whatsapp(c.mensaje)" target="_blank" rel="noopener noreferrer">{{ c.boton }} →</a>
+        </article>
+      }
+    </div>
+  </div>
 </section>
 
 <section class="caso" id="atlantida">
   <div class="ancho">
-    <span class="chip">Caso destacado</span>
+    <span class="antetitulo">Caso destacado</span>
     <h2>Gran Atlántida</h2>
     <p class="bajada">
       Recuperar y actualizar distintos sectores, combinando la identidad existente con soluciones
@@ -86,7 +103,8 @@
 
 <section class="obras" id="obras">
   <div class="ancho">
-    <h2>Obras que hablan</h2>
+    <span class="antetitulo">Proyectos seleccionados</span>
+    <h2>Obras que hablan.</h2>
     @for (obra of obras(); track obra.slug) {
       <article class="obra" appReveal>
         <img [src]="portadas[obra.slug] ?? obra.coverImage" [alt]="obra.title" loading="lazy" />
@@ -98,13 +116,14 @@
         </div>
       </article>
     }
-    <a class="boton oscuro" routerLink="/proyectos">Ver todos los proyectos</a>
+    <a class="boton azul" routerLink="/proyectos">Ver todos los proyectos</a>
   </div>
 </section>
 
 <section class="pasos">
   <div class="ancho">
-    <h2>Cómo trabajamos</h2>
+    <span class="antetitulo">Cómo trabajamos</span>
+    <h2>De la visita a la entrega.</h2>
     <ol>
       @for (paso of pasos; track paso.titulo) {
         <li appReveal>
@@ -135,7 +154,7 @@
 
 <footer class="cierre">
   <h2>¿Qué hay que arreglar o construir?</h2>
-  <a class="boton" [href]="whatsapp()" target="_blank" rel="noopener noreferrer">Escribinos por WhatsApp</a>
+  <a class="boton claro" [href]="whatsapp()" target="_blank" rel="noopener noreferrer">Escribinos por WhatsApp</a>
   <p>+54 9 11 5103-5503 · newgieinstalaciones&#64;gmail.com</p>
   <a class="enlace" routerLink="/politica-de-privacidad">Política de privacidad</a>
 </footer>
