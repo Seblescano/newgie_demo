@@ -3,30 +3,15 @@
     <button type="button" [attr.aria-pressed]="rubro() === r.id" (click)="elegir(r.id)">{{ r.nombre }}</button>
   }
 </div>
-<div #fila class="laminas" [class.avanza]="sentido() === 1" [class.vuelve]="sentido() === -1">
-  @for (l of laminas(); track l.slug) {
-    <a
-      class="lamina"
-      [class.primera]="$first"
-      [class.ultima]="$last"
-      [style.--turno]="sentido() === -1 ? $count - 1 - $index : $index"
-      [routerLink]="l.ruta"
-      animate.enter="entra"
-      animate.leave="sale"
-    >
-      <img enCelular="200vw" [appFoto]="l.foto" [style.object-position]="l.enfoque" alt="" loading="lazy" />
-      <span>{{ l.nombre }}</span>
+<div #fila class="laminas">
+  <!-- Cada lámina tiene una obra de cada rubro, una sobre otra: al cambiar, se funde a la elegida. -->
+  @for (l of laminas(); track $index) {
+    <a class="lamina" [class.primera]="$first" [class.ultima]="$last" [routerLink]="l.ruta">
+      @for (o of l.obras; track o.slug) {
+        <img enCelular="200vw" [appFoto]="o.foto" [style.object-position]="o.enfoque" [class.visible]="o.visible" alt="" loading="lazy" />
+        <span [class.visible]="o.visible" [attr.aria-hidden]="!o.visible">{{ o.nombre }}</span>
+      }
     </a>
   }
 </div>
-<!-- Al llegar a la sección se bajan también las fotos del otro rubro, para que el cambio no muestre huecos. -->
-@defer (on viewport) {
-  <div hidden>
-    @for (l of otras(); track l.slug) {
-      <img enCelular="200vw" [appFoto]="l.foto" alt="" />
-    }
-  </div>
-} @placeholder {
-  <i></i>
-}
 <p class="todas"><a routerLink="/obras">Ver las {{ total() }} obras</a></p>

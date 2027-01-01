@@ -13,19 +13,16 @@
 }
 .grupos button:hover { color: var(--tinta); }
 .grupos button[aria-pressed='true'] { color: var(--tinta); }
-/* La línea sale de un rubro y entra en el otro. */
 .grupos button::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
   height: 4px;
   background: var(--marca);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s ease-out;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
 }
-.grupos button:first-child::after { transform-origin: right; }
-.grupos button[aria-pressed='true']::after { transform: none; }
+.grupos button[aria-pressed='true']::after { opacity: 1; }
 .grupos button:focus-visible { outline: 3px solid var(--marca-texto); outline-offset: 3px; }
 
 .todas { margin: 32px var(--margen) 0; }
@@ -92,19 +89,12 @@
 .lamina:hover span, .lamina:focus-visible span { color: var(--marca); }
 .lamina:focus-visible { outline: 4px solid var(--marca); outline-offset: -4px; }
 
-/* Cambio de rubro: las obras de antes se cierran mientras las nuevas se abren, una detrás de otra. */
-.avanza .lamina, .vuelve .lamina { --demora: calc(var(--turno) * 55ms); }
-.avanza .entra, .vuelve .entra { animation: abrir 0.6s cubic-bezier(0.3, 0, 0.1, 1) var(--demora) backwards; }
-.avanza .sale, .vuelve .sale { animation: cerrar 0.6s cubic-bezier(0.3, 0, 0.1, 1) var(--demora) both; pointer-events: none; }
-.avanza .entra span, .vuelve .entra span { animation: nombre 0.3s ease-out calc(var(--demora) + 0.3s) backwards; }
-.sale span { opacity: 0; transition: opacity 0.15s; }
-.avanza .sale { order: -1; }
-.vuelve .sale { order: 1; }
-@keyframes abrir { from { flex-grow: 0; flex-basis: 0; margin-right: 0; } }
-@keyframes cerrar { to { flex-grow: 0; flex-basis: 0; margin-right: 0; } }
-@keyframes nombre { from { opacity: 0; } }
-@keyframes llegar { from { translate: 90px 0; } }
-@keyframes volver { from { translate: -90px 0; } }
+/* La elegida aparece de a poco encima. La anterior se queda debajo hasta el final, para que no se oscurezca. */
+.lamina img, .lamina span { opacity: 0; transition: opacity 0s 0.5s; }
+.lamina .visible { z-index: 1; opacity: 1; transition: opacity 0.5s ease-in-out; }
+/* Los nombres se turnan: encimados no se leen. */
+.lamina span { transition: opacity 0.2s; }
+.lamina span.visible { transition: opacity 0.3s 0.2s; }
 
 @media (max-width: 1100px) {
   .grupos { gap: 0 24px; margin-bottom: 20px; }
@@ -119,19 +109,10 @@
     scroll-padding: 20px;
     scrollbar-width: none;
   }
-  .lamina, .lamina.primera, .lamina.ultima { flex: 0 0 min(78%, 400px); margin: 0; transform: none; scroll-snap-align: start; }
-  .lamina img { position: static; display: block; width: 100%; height: 52svh; transform: none; }
-  .lamina span, .lamina.ultima span { position: static; height: 72px; padding: 0 18px; transform: none; }
-}
-@media (max-width: 1100px) {
-  /* Son tarjetas que se deslizan: las nuevas llegan desde el lado de la pestaña elegida. */
-  .avanza .entra, .vuelve .entra { animation: llegar 0.45s cubic-bezier(0.2, 0, 0, 1) var(--demora) backwards; }
-  .vuelve .entra { animation-name: volver; }
-  .avanza .sale, .vuelve .sale { display: none; animation: none; }
-  .avanza .entra span, .vuelve .entra span { animation: none; }
+  .lamina, .lamina.primera, .lamina.ultima { flex: 0 0 min(78%, 400px); margin: 0; display: grid; grid-template: 52svh 72px / 100%; transform: none; scroll-snap-align: start; }
+  .lamina img { grid-area: 1 / 1; position: relative; left: 0; display: block; width: 100%; height: 52svh; transform: none; }
+  .lamina span, .lamina.ultima span { grid-area: 2 / 1; position: relative; height: 72px; padding: 0 18px; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lamina, .grupos button::after { transition: none; }
-  .laminas .entra, .laminas .entra span { animation: none; }
-  .laminas .sale { display: none; animation: none; }
+  .lamina, .lamina img, .lamina span, .lamina .visible, .lamina span.visible, .grupos button::after { transition: none; }
 }
