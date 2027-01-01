@@ -1,58 +1,59 @@
-<section class="page-header">
-  <div class="container">
-    <h1>{{ isPrivacy() ? 'Política de privacidad' : 'Términos de servicio' }}</h1>
-    <p>NewGie Construcciones e Instalaciones</p>
-  </div>
-</section>
+<header class="top">
+  <a class="marca" routerLink="/">
+    <img src="/images/newgie_icon.webp" alt="" width="38" height="38" />
+    NewGie
+  </a>
+  <a class="volver" routerLink="/">← Inicio</a>
+  <button type="button" class="cotizar" appCotizar><span class="largo">Pedir cotización</span><span class="corto">Cotizar</span></button>
+</header>
 
-<section class="section">
-  <div class="container legal-content">
-    <p>Última actualización: diciembre 2026</p>
+<main>
+  <h1>{{ isPrivacy() ? 'Política de privacidad' : 'Términos de servicio' }}</h1>
+  <p>Última actualización: diciembre 2026</p>
 
-    @if (isPrivacy()) {
-      <h2>1. Responsable del tratamiento</h2>
-      <p>
-        El responsable de los datos recabados en este sitio es NewGie Construcciones, con domicilio en 3 de Febrero 14, San Fernando, Provincia de Buenos Aires, Argentina. Correo de contacto: <a href="mailto:newgieinstalaciones@gmail.com">newgieinstalaciones@gmail.com</a>.
-      </p>
-      <h2>2. Datos que recopilamos</h2>
-      <p>
-        Únicamente los que nos proporcionás de forma voluntaria en el formulario de contacto o por WhatsApp, correo o teléfono: nombre o empresa, teléfono, zona y detalles de tu consulta.
-      </p>
-      <h2>3. Finalidad del tratamiento</h2>
-      <p>
-        Responder solicitudes de cotización y consultas, y coordinar reuniones, relevamientos técnicos o visitas a obra.
-      </p>
-      <h2>4. Cookies y servicios de terceros</h2>
-      <p>
-        No utilizamos cookies de perfil publicitario ni vendemos información a terceros. El formulario abre WhatsApp y la página de contacto muestra un mapa de Google; ambos servicios aplican sus propias políticas de privacidad.
-      </p>
-      <h2>5. Derechos del usuario</h2>
-      <p>
-        Conforme a la Ley N° 25.326 de Protección de Datos Personales, podés acceder, rectificar, actualizar o pedir la supresión de tus datos escribiendo a <a href="mailto:newgieinstalaciones@gmail.com">newgieinstalaciones@gmail.com</a>.
-      </p>
-    } @else {
-      <h2>1. Aceptación de los términos</h2>
-      <p>
-        El acceso y uso de este sitio implican la aceptación de estos términos. Si no estás de acuerdo con alguna condición, te pedimos no utilizarlo.
-      </p>
-      <h2>2. Servicios y presupuestos</h2>
-      <p>
-        La información, las imágenes y las especificaciones publicadas tienen carácter informativo. Los presupuestos enviados por el formulario o por WhatsApp están sujetos a evaluación técnica en el lugar y a la formalización mediante un contrato de obra independiente.
-      </p>
-      <h2>3. Propiedad intelectual</h2>
-      <p>
-        Los contenidos de este sitio, incluidas fotografías, planos, textos, logotipos y marcas, son propiedad de NewGie o se exhiben bajo autorización. No se permite reproducirlos ni distribuirlos comercialmente sin consentimiento previo por escrito.
-      </p>
-      <h2>4. Limitación de responsabilidad</h2>
-      <p>
-        NewGie no se responsabiliza por fallas de conexión, caídas temporales del servidor o daños derivados del uso o la imposibilidad de uso del sitio.
-      </p>
-      <h2>5. Contacto legal</h2>
-      <p>
-        Para consultas sobre estos términos, escribinos a <a href="mailto:newgieinstalaciones@gmail.com">newgieinstalaciones@gmail.com</a> o llamanos al +54 9 11 5103-5503.
-      </p>
-    }
+  @if (isPrivacy()) {
+    <h2>1. Responsable del tratamiento</h2>
+    <p>
+      El responsable de los datos recabados en este sitio es NewGie Construcciones, con domicilio en 3 de Febrero 14, San Fernando, Provincia de Buenos Aires, Argentina. Correo de contacto: <a href="mailto:newgieinstalaciones@gmail.com">newgieinstalaciones@gmail.com</a>.
+    </p>
+    <h2>2. Datos que recopilamos</h2>
+    <p>
+      Únicamente los que nos proporcionás de forma voluntaria en el formulario de cotización o por WhatsApp, correo o teléfono: nombre o empresa, teléfono, zona y detalles de tu consulta.
+    </p>
+    <h2>3. Finalidad del tratamiento</h2>
+    <p>
+      Responder solicitudes de cotización y consultas, y coordinar reuniones, relevamientos técnicos o visitas a obra.
+    </p>
+    <h2>4. Cookies y servicios de terceros</h2>
+    <p>
+      No utilizamos cookies de perfil publicitario ni vendemos información a terceros. El formulario abre WhatsApp y la página de contacto muestra un mapa de Google; ambos servicios aplican sus propias políticas de privacidad.
+    </p>
+    <h2>5. Derechos del usuario</h2>
+    <p>
+      Conforme a la Ley N° 25.326 de Protección de Datos Personales, podés acceder, rectificar, actualizar o pedir la supresión de tus datos escribiendo a <a href="mailto:newgieinstalaciones@gmail.com">newgieinstalaciones@gmail.com</a>.
+    </p>
+  } @else {
+    <h2>1. Aceptación de los términos</h2>
+    <p>
+      El acceso y uso de este sitio implican la aceptación de estos términos. Si no estás de acuerdo con alguna condición, te pedimos no utilizarlo.
+    </p>
+    <h2>2. Servicios y presupuestos</h2>
+    <p>
+      La información, las imágenes y las especificaciones publicadas tienen carácter informativo. Los presupuestos enviados por el formulario o por WhatsApp están sujetos a evaluación técnica en el lugar y a la formalización mediante un contrato de obra independiente.
+    </p>
+    <h2>3. Propiedad intelectual</h2>
+    <p>
+      Los contenidos de este sitio, incluidas fotografías, planos, textos, logotipos y marcas, son propiedad de NewGie o se exhiben bajo autorización. No se permite reproducirlos ni distribuirlos comercialmente sin consentimiento previo por escrito.
+    </p>
+    <h2>4. Limitación de responsabilidad</h2>
+    <p>
+      NewGie no se responsabiliza por fallas de conexión, caídas temporales del servidor o daños derivados del uso o la imposibilidad de uso del sitio.
+    </p>
+    <h2>5. Contacto legal</h2>
+    <p>
+      Para consultas sobre estos términos, escribinos a <a href="mailto:newgieinstalaciones@gmail.com">newgieinstalaciones@gmail.com</a> o llamanos al +54 9 11 5103-5503.
+    </p>
+  }
+</main>
 
-    <a class="back-link" routerLink="/">← Volver al inicio</a>
-  </div>
-</section>
+<app-pie />

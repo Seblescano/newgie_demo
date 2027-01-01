@@ -1,0 +1,48 @@
+:host { display: block; flex: none; --tope: calc((100vw - 2 * var(--margen)) * 0.64); }
+.filas {
+  --hueco: 10px;
+  /* Lo más grande que entre junto al texto y en el alto de la pantalla. */
+  width: min(var(--tope), (100svh - var(--barra) - 48px - (var(--filas) - 1) * var(--hueco)) / var(--relacion));
+  display: grid;
+  gap: var(--hueco);
+}
+.fila { display: flex; gap: var(--hueco); }
+.fila button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: var(--claro);
+  cursor: zoom-in;
+}
+.fila img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fila button:hover, .fila button:focus-visible { outline: 4px solid var(--marca); outline-offset: 0; }
+
+dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: #0c0c0c;
+  color: #fff;
+}
+dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+dialog img { display: block; place-self: center; max-width: 100%; max-height: 100%; object-fit: contain; }
+.controles { display: flex; align-items: center; gap: 8px; padding: 10px clamp(10px, 3vw, 40px); }
+.controles button {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 500 1.05rem Jost, sans-serif;
+  cursor: pointer;
+}
+.controles button:hover { color: var(--marca); }
+.controles button:focus-visible { outline: 3px solid var(--marca); }
+.controles .cerrar { margin-left: auto; background: var(--marca); color: #161616; }
+.controles .cerrar:hover { background: #fff; color: #161616; }
+@media (max-width: 480px) { .controles { gap: 0; } .controles button { padding: 0 10px; font-size: 0.95rem; } }
+@media (max-width: 800px) { .filas { width: 100%; } }

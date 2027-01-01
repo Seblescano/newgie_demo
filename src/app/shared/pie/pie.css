@@ -1,0 +1,26 @@
+:host { display: block; }
+footer { padding: clamp(56px, 5vw, 120px) var(--margen) 28px; background: var(--tinta); color: #c3caca; font-size: clamp(1.05rem, 1vw, 1.4rem); }
+.columnas { display: grid; grid-template-columns: 1.25fr 0.8fr 1fr 1fr; gap: 48px clamp(40px, 5vw, 120px); }
+section { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+h2 { margin: 0 0 14px; color: #fff; font-size: 1.25em; font-weight: 500; line-height: 44px; }
+p { margin: 0; line-height: 1.6; }
+a, button { color: inherit; font: inherit; text-decoration: none; }
+section > a, section > button { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; overflow-wrap: anywhere; cursor: pointer; transition: color 0.2s; }
+a:hover, section > button:hover { color: var(--marca); }
+a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+section > .marca { gap: 12px; margin-bottom: 14px; color: #fff; font-size: 1.6em; font-weight: 500; }
+section > .cotizar { min-height: 56px; margin-top: 28px; padding: 0 1.8em; border-radius: 99px; background: var(--marca); color: var(--tinta); font-weight: 500; }
+section > .cotizar:hover { background: #fff; color: var(--tinta); }
+
+.redes { display: flex; gap: 14px; margin-bottom: 14px; }
+.redes a { display: grid; place-items: center; width: 3.2em; height: 3.2em; border: 1px solid #4b5252; border-radius: 50%; color: #fff; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.redes a:hover { border-color: var(--marca); background: var(--marca); color: var(--tinta); }
+svg { width: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.legal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; margin-top: clamp(44px, 4vw, 90px); padding: 24px 72px 0 0; border-top: 1px solid #343939; color: #a3abab; font-size: 0.92em; }
+.legal p { margin-right: auto; }
+.legal a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 1100px) { .columnas { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .columnas { grid-template-columns: 1fr; gap: 32px; } section > .cotizar { justify-content: center; width: 100%; } .legal { padding-right: 0; padding-bottom: 76px; } .legal p { width: 100%; } }

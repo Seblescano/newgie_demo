@@ -1,0 +1,14 @@
+<div class="grupos" role="group" aria-label="Tipo de obra">
+  @for (r of rubros; track r.id) {
+    <button type="button" [attr.aria-pressed]="rubro() === r.id" (click)="rubro.set(r.id)">{{ r.nombre }}</button>
+  }
+</div>
+<div class="laminas">
+  @for (l of laminas(); track l.slug) {
+    <a class="lamina" [routerLink]="l.ruta">
+      <img [src]="l.foto" alt="" loading="lazy" />
+      <span>{{ l.nombre }}</span>
+    </a>
+  }
+</div>
+<p class="todas"><a routerLink="/obras">Ver las {{ total() }} obras</a></p>

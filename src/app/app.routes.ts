@@ -1,74 +1,86 @@
+import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
+import { DataService } from './core/services/data';
+
+/** Direcciones del sitio publicado (/projects/p1…) y la obra que les corresponde. */
+const OBRAS_ANTERIORES: Record<string, string> = {
+  p1: 'habitacion-doble-hotel',
+  p2: 'habitacion-singular-hotel',
+  p3: 'torre-gran-atlantida',
+  p4: 'caneria-iluminacion-daisa',
+  p5: 'instalacion-luces-colgantes',
+  p6: 'luminarias-led-temporizadores',
+  p7: 'sensores-movimiento',
+  p8: 'remodelacion-bano',
+  p9: 'senalizacion-emergencia',
+  p10: 'equipamiento-cocina',
+  p11: 'interiorismo-departamento-gran-atlantida',
+};
 
 export const routes: Routes = [
   {
     path: '',
-    title: 'NewGie | Electricistas Matriculados, Remodelaciones y Construcción',
-    loadComponent: () =>
-      import('./pages/home/home').then((m) => m.Home),
+    pathMatch: 'full',
+    title: 'NewGie | Electricistas matriculados, remodelaciones y construcción',
+    loadComponent: () => import('./pages/inicio/inicio').then((m) => m.Inicio),
   },
   {
     path: 'nosotros',
     title: 'Nosotros | NewGie',
-    loadComponent: () =>
-      import('./pages/about/about').then((m) => m.About),
+    loadComponent: () => import('./pages/nosotros/nosotros').then((m) => m.Nosotros),
   },
   {
-    path: 'proyectos',
-    title: 'Proyectos | NewGie',
-    loadComponent: () =>
-      import('./pages/projects/projects').then((m) => m.Projects),
+    path: 'obras',
+    title: 'Obras | NewGie',
+    loadComponent: () => import('./pages/obras/obras').then((m) => m.Obras),
   },
   {
-    path: 'proyectos/:slug',
-    title: 'Detalle de Proyecto | NewGie',
-    loadComponent: () =>
-      import('./pages/project-detail/project-detail').then(
-        (m) => m.ProjectDetail
-      ),
+    path: 'obras/torre-gran-atlantida',
+    title: 'Torre Gran Atlántida | NewGie',
+    loadComponent: () => import('./pages/atlantida/atlantida').then((m) => m.Atlantida),
+  },
+  {
+    path: 'obras/:slug',
+    title: (route) =>
+      `${inject(DataService).getProjectBySlug(route.params['slug'])?.title ?? 'Obras'} | NewGie`,
+    loadComponent: () => import('./pages/obra/obra').then((m) => m.Obra),
   },
   {
     path: 'contacto',
-    title: 'Cotizar y Contacto | NewGie',
-    loadComponent: () =>
-      import('./pages/contact/contact').then((m) => m.Contact),
+    title: 'Contacto | NewGie',
+    loadComponent: () => import('./pages/contacto/contacto').then((m) => m.Contacto),
   },
   {
     path: 'politica-de-privacidad',
-    title: 'Política de Privacidad | NewGie',
-    loadComponent: () =>
-      import('./pages/legal/legal').then((m) => m.Legal),
+    title: 'Política de privacidad | NewGie',
+    loadComponent: () => import('./pages/legal/legal').then((m) => m.Legal),
   },
   {
     path: 'terminos',
-    title: 'Términos de Servicio | NewGie',
-    loadComponent: () =>
-      import('./pages/legal/legal').then((m) => m.Legal),
+    title: 'Términos de servicio | NewGie',
+    loadComponent: () => import('./pages/legal/legal').then((m) => m.Legal),
   },
 
+  // Redirecciones desde direcciones anteriores
+  { path: 'about', redirectTo: '/nosotros' },
+  { path: 'projects', pathMatch: 'full', redirectTo: '/obras' },
   {
-    path: 'propuesta',
-    title: 'Propuesta | NewGie',
-    loadComponent: () => import('./pages/propuesta/propuesta').then((m) => m.Propuesta),
+    path: 'projects/:id',
+    redirectTo: ({ params }) => {
+      const slug = OBRAS_ANTERIORES[params['id']];
+      return slug ? `/obras/${slug}` : '/obras';
+    },
   },
+  { path: 'proyectos', pathMatch: 'full', redirectTo: '/obras' },
+  { path: 'proyectos/:slug', redirectTo: '/obras/:slug' },
+  { path: 'contact', redirectTo: '/contacto' },
+  { path: 'privacy-policy', redirectTo: '/politica-de-privacidad' },
+  { path: 'terms', redirectTo: '/terminos' },
+  { path: 'propuesta', pathMatch: 'full', redirectTo: '/' },
+  { path: 'propuesta/nosotros', redirectTo: '/nosotros' },
+  { path: 'propuesta/gran-atlantida', redirectTo: '/obras/torre-gran-atlantida' },
+  { path: 'propuesta/obras', pathMatch: 'full', redirectTo: '/obras' },
+  { path: 'propuesta/obras/:slug', redirectTo: '/obras/:slug' },
 
-  // Redirecciones desde las URLs anteriores
-  { path: 'about', redirectTo: 'nosotros', pathMatch: 'full' },
-  { path: 'projects', redirectTo: 'proyectos', pathMatch: 'full' },
-  { path: 'projects/p1', redirectTo: 'proyectos/habitacion-doble-hotel', pathMatch: 'full' },
-  { path: 'projects/p2', redirectTo: 'proyectos/habitacion-singular-hotel', pathMatch: 'full' },
-  { path: 'projects/p3', redirectTo: 'proyectos/torre-gran-atlantida', pathMatch: 'full' },
-  { path: 'projects/p4', redirectTo: 'proyectos/caneria-iluminacion-daisa', pathMatch: 'full' },
-  { path: 'projects/p5', redirectTo: 'proyectos/instalacion-luces-colgantes', pathMatch: 'full' },
-  { path: 'projects/p6', redirectTo: 'proyectos/luminarias-led-temporizadores', pathMatch: 'full' },
-  { path: 'projects/p7', redirectTo: 'proyectos/sensores-movimiento', pathMatch: 'full' },
-  { path: 'projects/p8', redirectTo: 'proyectos/remodelacion-bano', pathMatch: 'full' },
-  { path: 'projects/p9', redirectTo: 'proyectos/senalizacion-emergencia', pathMatch: 'full' },
-  { path: 'projects/p10', redirectTo: 'proyectos/equipamiento-cocina', pathMatch: 'full' },
-  { path: 'projects/p11', redirectTo: 'proyectos/interiorismo-departamento-gran-atlantida', pathMatch: 'full' },
-  { path: 'contact', redirectTo: 'contacto', pathMatch: 'full' },
-  { path: 'privacy-policy', redirectTo: 'politica-de-privacidad', pathMatch: 'full' },
-  { path: 'terms', redirectTo: 'terminos', pathMatch: 'full' },
-
-  { path: '**', redirectTo: '' },
+  { path: '**', redirectTo: '/' },
 ];

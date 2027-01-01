@@ -1,0 +1,39 @@
+<header class="top">
+  <a class="marca" routerLink="/">
+    <img src="/images/newgie_icon.webp" alt="" width="38" height="38" />
+    NewGie
+  </a>
+  <a class="volver" routerLink="/">← Inicio</a>
+  <button type="button" class="cotizar" appCotizar><span class="largo">Pedir cotización</span><span class="corto">Cotizar</span></button>
+</header>
+
+<main>
+  <h1>Todas las obras.</h1>
+  <div class="filtros" role="group" aria-label="Tipo de obra">
+    @for (f of filtros(); track f.id) {
+      <button type="button" [attr.aria-pressed]="rubro() === f.id" (click)="filtrar(f.id)">{{ f.nombre }} ({{ f.cantidad }})</button>
+    }
+  </div>
+
+  <div class="tarjetas">
+    @for (o of obras(); track o.slug) {
+      <a class="tarjeta" [routerLink]="o.ruta">
+        <img [src]="o.foto" alt="" loading="lazy" />
+        <h2>{{ o.nombre }}</h2>
+      </a>
+    }
+    @if (restantes()) {
+      <button type="button" class="final" (click)="verMas()">
+        <strong>Ver más obras</strong>
+        <span>Quedan {{ restantes() }}</span>
+      </button>
+    } @else {
+      <button type="button" class="final" appCotizar>
+        <strong>¿La próxima es la tuya?</strong>
+        <span>Contanos tu idea</span>
+      </button>
+    }
+  </div>
+</main>
+
+<app-pie />

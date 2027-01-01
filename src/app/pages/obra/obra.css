@@ -1,0 +1,40 @@
+
+.relato h1 { margin-bottom: 28px; }
+
+.siguiente {
+  position: relative;
+  display: block;
+  height: clamp(280px, 46svh, 420px);
+  overflow: hidden;
+  background: #fff;
+  color: var(--tinta);
+  text-decoration: none;
+}
+.siguiente img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 34% 100%);
+  transition: clip-path 0.5s;
+}
+.siguiente:hover img { clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%); }
+.siguiente-texto {
+  position: absolute;
+  inset: auto auto 40px var(--margen);
+  max-width: 38%;
+  font-size: clamp(1.6rem, 3vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.siguiente small { display: block; margin-bottom: 10px; color: var(--marca-texto); font-size: 1.05rem; }
+
+@media (max-width: 800px) {
+  .siguiente { height: auto; }
+  .siguiente img { position: static; display: block; width: 100%; height: 220px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 44px)); }
+  .siguiente:hover img { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 44px)); }
+  .siguiente-texto { position: static; display: block; max-width: none; padding: 20px 20px 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .siguiente img { transition: none; } }

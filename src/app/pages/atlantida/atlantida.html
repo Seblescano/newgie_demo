@@ -1,0 +1,73 @@
+<header class="top">
+  <a class="marca" routerLink="/">
+    <img src="/images/newgie_icon.webp" alt="" width="38" height="38" />
+    NewGie
+  </a>
+  <a class="volver" routerLink="/obras">← Obras</a>
+  <button type="button" class="cotizar" appCotizar><span class="largo">Pedir cotización</span><span class="corto">Cotizar</span></button>
+</header>
+
+<main>
+<section class="portada">
+  <img src="/images/obras/vitral-terminado.jpeg" alt="El vitral encendido, visto entre las columnas del hall" fetchpriority="high" />
+  <div class="portada-panel">
+    <h1>Torre de vivienda Gran Atlántida</h1>
+  </div>
+</section>
+
+@if (obra(); as o) {
+  <section class="cuerpo">
+    <div class="relato">
+      <p>{{ o.description }}</p>
+      <app-ficha [slug]="o.slug" />
+      @if (borrador) {
+        <p class="pendiente">Falta confirmar: ¿qué hizo NewGie en el vitral: la colocación, la luz o las dos?</p>
+      }
+    </div>
+    <app-galeria [fotos]="[o.coverImage].concat(o.gallery)" [titulo]="o.title" />
+  </section>
+}
+
+<section class="bloque hicimos">
+  <div>
+    <h2>Un año de obra para que todo funcione.</h2>
+    <p class="bajada">Esto es lo que quedó a nuestro cargo.</p>
+  </div>
+  <ul>
+    @for (t of trabajos; track t.titulo) {
+      <li>
+        <h3>{{ t.titulo }}</h3>
+        <p>{{ t.texto }}</p>
+        @if (borrador) {
+          <p class="pendiente">Falta confirmar: {{ t.pendiente }}</p>
+        }
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="depto">
+  <div class="bloque">
+    <div>
+      <h2>Un departamento, hecho a medida.</h2>
+      <p class="bajada">También hicimos el interiorismo de una de las unidades.</p>
+      <ul>
+        @for (d of departamento; track d) {
+          <li>{{ d }}</li>
+        }
+      </ul>
+      <a class="boton" routerLink="/obras/interiorismo-departamento-gran-atlantida">Ver el departamento</a>
+      @if (borrador) {
+        <p class="pendiente">Falta confirmar: ¿las imágenes del departamento son fotos o renders? ¿Cuántos metros tiene?</p>
+      }
+    </div>
+    <div class="fila">
+      <img src="/images/projects/interior1.jpeg" alt="Estar con biblioteca iluminada y lámpara colgante" loading="lazy" />
+      <img src="/images/projects/interior2.jpeg" alt="Dormitorio con muebles de madera a medida" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+</main>
+
+<app-pie obra="Torre de vivienda Gran Atlántida" />

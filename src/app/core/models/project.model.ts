@@ -1,10 +1,13 @@
+export type ProjectCategory = 'electricidad' | 'remodelacion';
+
 export interface Project {
   id: string;
   slug: string;
   title: string;
-  summary: string;
+  /** Nombre breve para tarjetas y láminas. Si falta, se usa el título. */
+  shortTitle?: string;
+  category: ProjectCategory;
   description: string;
-  tags: string[];
   location?: string;
   scope?: string;
   duration?: string;

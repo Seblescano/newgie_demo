@@ -1,0 +1,96 @@
+<header class="top">
+  <a class="marca" routerLink="/">
+    <img src="/images/newgie_icon.webp" alt="" width="38" height="38" />
+    NewGie
+  </a>
+  <nav aria-label="Secciones">
+    <button type="button" (click)="ir('servicios')">Servicios</button>
+    <button type="button" (click)="ir('obras')">Obras</button>
+    <a routerLink="/nosotros">Nosotros</a>
+    <button type="button" class="extra" (click)="ir('resenas')">Reseñas</button>
+    <a routerLink="/contacto">Contacto</a>
+  </nav>
+  <button type="button" class="cotizar" appCotizar><span class="largo">Pedir cotización</span><span class="corto">Cotizar</span></button>
+</header>
+
+<main>
+<section class="portada">
+  <img src="/images/projects/interior2.jpeg" alt="Dormitorio con muebles a medida e iluminación en Gran Atlántida" fetchpriority="high" />
+  <div class="portada-panel">
+    <h1>Electricidad<br />y obra,<br />bien hechas.</h1>
+    <p>Instalaciones, remodelaciones y obras nuevas para casas, hoteles y edificios en CABA y GBA.</p>
+    <div class="botones">
+      <button type="button" class="boton" appCotizar>Empezar un proyecto</button>
+      <button type="button" class="boton borde" (click)="ir('obras')">Ver obras</button>
+    </div>
+  </div>
+  <a class="credito" routerLink="/obras/interiorismo-departamento-gran-atlantida">Departamento en Gran Atlántida</a>
+</section>
+
+<section class="servicios" id="servicios">
+  <div class="ancho">
+    <h2>Del arreglo puntual a la obra completa.</h2>
+    <div class="caminos">
+      @for (c of caminos; track c.id) {
+        <article class="camino" appReveal>
+          <img [src]="'/images/obras/' + c.id + '.webp'" [alt]="'Trabajo de NewGie: ' + c.titulo" loading="lazy" />
+          <div>
+          <p>{{ c.etiqueta }}</p>
+          <h3>{{ c.titulo }}</h3>
+          <ul>
+            @for (item of c.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+          <button type="button" class="enlace" [appCotizar]="{ lugar: c.lugar }">{{ c.boton }} →</button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="caso" id="atlantida">
+  <div class="ancho caso-grid">
+    <div class="fotos-caso">
+      <img src="/images/obras/vitral-terminado.jpeg" alt="El vitral encendido, visto entre las columnas del hall" loading="lazy" />
+      <img src="/images/obras/vitral-en-obra.jpeg" alt="Una persona con casco trabaja en el vitral durante la obra" loading="lazy" />
+    </div>
+    <div>
+      <h2>Gran Atlántida</h2>
+      <p class="bajada">
+        Lo que no se ve también es obra: los cables, las cañerías y los tableros que hacen funcionar
+        el edificio.
+      </p>
+      <app-ficha slug="torre-gran-atlantida" />
+      <a class="boton" routerLink="/obras/torre-gran-atlantida">Conocer el proyecto</a>
+    </div>
+  </div>
+</section>
+
+<section class="obras" id="obras">
+  <h2>Obras que hablan.</h2>
+  <app-abanico />
+</section>
+
+<section class="pasos">
+  <div class="ancho">
+    <h2>Así trabajamos.</h2>
+    <ol>
+      @for (paso of pasos; track paso.titulo) {
+        <li appReveal>
+          <h3>{{ paso.titulo }}</h3>
+          <p>{{ paso.texto }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section id="resenas">
+  <div class="ancho"><app-resenas /></div>
+</section>
+
+</main>
+
+<app-pie />

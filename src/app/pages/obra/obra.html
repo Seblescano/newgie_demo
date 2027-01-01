@@ -1,0 +1,44 @@
+<header class="top">
+  <a class="marca" routerLink="/">
+    <img src="/images/newgie_icon.webp" alt="" width="38" height="38" />
+    NewGie
+  </a>
+  <a class="volver" routerLink="/obras">← Obras</a>
+  <button type="button" class="cotizar" appCotizar><span class="largo">Pedir cotización</span><span class="corto">Cotizar</span></button>
+</header>
+
+@for (v of vista(); track v.obra.slug) {
+  <main>
+  <section class="portada">
+    <img [src]="portada(v.obra)" [style.object-position]="enfoque(v.obra)" [alt]="v.obra.title" fetchpriority="high" />
+    <div class="portada-panel">
+      <h1>{{ v.obra.title }}</h1>
+    </div>
+  </section>
+
+  <section class="cuerpo">
+    <div class="relato">
+      <p>{{ v.obra.description }}</p>
+      <app-ficha [slug]="v.obra.slug" />
+      @if (borrador) {
+        <p class="pendiente">Falta confirmar: ¿qué necesitaba el cliente?, ¿qué fue lo más difícil y cómo lo resolvieron?, ¿cuánto tardó?, ¿hay fotos del antes?</p>
+      }
+    </div>
+    <app-galeria [fotos]="v.fotos" [titulo]="v.obra.title" />
+  </section>
+
+  <a class="siguiente" [routerLink]="ruta(v.siguiente.slug)">
+    <img [src]="portada(v.siguiente)" [style.object-position]="enfoque(v.siguiente)" alt="" loading="lazy" />
+    <span class="siguiente-texto"><small>Siguiente obra</small>{{ v.siguiente.title }}</span>
+  </a>
+
+  </main>
+
+  <app-pie [obra]="v.obra.title" />
+} @empty {
+  <section class="ancho relato">
+    <h1>No encontramos esa obra.</h1>
+    <a class="boton" routerLink="/obras">Ver todas las obras</a>
+  </section>
+  <app-pie />
+}

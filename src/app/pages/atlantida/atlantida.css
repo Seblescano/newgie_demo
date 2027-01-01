@@ -1,0 +1,30 @@
+.bloque { max-width: 2400px; margin: 0 auto; padding: clamp(56px, 5vw, 110px) var(--margen); }
+h2 { font-size: clamp(2rem, 3.7vw, 5rem); }
+.bajada { max-width: 30em; margin: 18px 0 0; color: var(--texto); font-size: clamp(1.15rem, 1.25vw, 1.6rem); line-height: 1.55; }
+ul { margin: 0; padding: 0; list-style: none; }
+.fila img { display: block; }
+
+.hicimos { display: grid; grid-template-columns: 2fr 3fr; gap: 48px clamp(40px, 6vw, 120px); }
+.hicimos ul { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(28px, 3vw, 64px); }
+.hicimos li { padding-top: 20px; border-top: 3px solid var(--marca); }
+.hicimos h3 { font-size: clamp(1.35rem, 1.7vw, 2.2rem); }
+.hicimos li p:not(.pendiente) { margin: 8px 0 0; color: var(--texto); font-size: clamp(1.05rem, 1.1vw, 1.4rem); line-height: 1.55; }
+
+.depto { background: var(--claro); }
+.depto .bloque { display: grid; grid-template-columns: 2fr 3fr; gap: 48px clamp(40px, 5vw, 96px); align-items: center; }
+.depto h2 { font-size: clamp(2rem, 3vw, 4.2rem); }
+.depto ul { columns: 2; margin: 24px 0 32px; font-size: clamp(1.05rem, 1.1vw, 1.4rem); line-height: 1.9; }
+.depto .boton { background: var(--tinta); color: #fff; }
+.depto .boton:hover { background: var(--marca); color: var(--tinta); }
+/* Cada foto crece según su proporción: quedan del mismo alto y sin recorte. */
+.fila { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.fila img { flex: 0.6075 1 0; min-width: 0; height: auto; aspect-ratio: 972 / 1600; }
+.fila img + img { flex-grow: 1.543; aspect-ratio: 1600 / 1037; }
+
+@media (max-width: 1000px) {
+  .hicimos, .depto .bloque { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hicimos ul { grid-template-columns: 1fr; gap: 28px; }
+  .depto ul { columns: 1; }
+}

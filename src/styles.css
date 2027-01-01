@@ -1,22 +1,5 @@
-:root {
-  --brand-black: #0a0a0a;
-  --brand-surface-dark: #141414;
-  --brand-white: #ffffff;
-  --brand-cyan: #20d4cd;
-  --brand-cyan-hover: #17b8b2;
-  --brand-cyan-soft: rgba(32, 212, 205, 0.14);
-
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --text: #0a0a0a;
-  --muted: #52525b;
-  --border: rgba(10, 10, 10, 0.08);
-  --border-dark: rgba(255, 255, 255, 0.08);
-
-  --radius: 10px;
-  --max-width: 1180px;
-  --hero-height: 440px;
-}
+@font-face { font-family: 'Jost'; font-weight: 400; font-display: swap; src: url('/fonts/jost-400.woff2') format('woff2'); }
+@font-face { font-family: 'Jost'; font-weight: 500; font-display: swap; src: url('/fonts/jost-500.woff2') format('woff2'); }
 
 *,
 *::before,
@@ -26,129 +9,22 @@
 
 body {
   margin: 0;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg);
-  color: var(--text);
+  color: #161616;
+  font-family: Jost, system-ui, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1,
-h2,
-h3 {
-  letter-spacing: -0.025em;
-}
-
-app-navbar,
-app-footer {
-  display: block;
-}
-
-app-navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  view-transition-name: main-navbar;
-}
-
-app-footer {
-  view-transition-name: main-footer;
-}
-
-app-whatsapp-float {
-  view-transition-name: wa-float;
-}
-
-main {
-  min-height: calc(100vh - 280px);
-  background-color: var(--bg);
-  view-transition-name: page-content;
-}
-
-/* Misma altura de cabecera oscura en todas las rutas para evitar saltos */
-.hero,
-.page-hero {
-  min-height: var(--hero-height);
-  padding-block: 48px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    radial-gradient(circle at 82% 20%, rgba(32, 212, 205, 0.16), transparent 45%),
-    var(--brand-black);
-  color: var(--brand-white);
-  border-bottom: 1px solid var(--border-dark);
-}
-
-.hero > *,
-.page-hero > * {
-  width: 100%;
-}
-
-/* --- Transición estilo angular.dev --- */
-::view-transition-group(main-navbar) {
-  z-index: 100;
-}
-
-::view-transition-group(wa-float) {
-  z-index: 110;
-}
-
-/* Header, footer, botón de WhatsApp y fondo root quedan estáticos */
+/* Cambio de página: un fundido corto. */
 ::view-transition-old(root),
-::view-transition-new(root),
-::view-transition-old(main-navbar),
-::view-transition-new(main-navbar),
-::view-transition-old(main-footer),
-::view-transition-new(main-footer),
-::view-transition-old(wa-float),
-::view-transition-new(wa-float) {
-  animation: none;
-}
-
-/* Transición fluida del contenido de cada ruta */
-::view-transition-old(page-content) {
-  animation: vt-fade-out 150ms cubic-bezier(0.4, 0, 1, 1) both;
-}
-
-::view-transition-new(page-content) {
-  animation: vt-fade-in 220ms cubic-bezier(0, 0, 0.2, 1) 60ms both;
-}
-
-@keyframes vt-fade-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes vt-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+::view-transition-new(root) {
+  animation-duration: 200ms;
 }
 
 /* Respuesta al tocar en pantallas táctiles */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
-  app-project-card {
-    display: block;
-  }
-
-  button:active,
-  app-project-card:active,
-  .btn-primary:active,
-  .btn-secondary:active,
-  .cta-btn:active,
-  .secondary-btn:active,
-  .nav-cta:active,
-  .link-arrow:active,
-  .wa-float:active {
+  button:active {
     scale: 0.96;
   }
 }

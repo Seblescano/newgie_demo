@@ -1,49 +1,7 @@
-.container {
-  max-width: 780px;
-  margin: 0 auto;
-}
-
-.page-header {
-  background-color: var(--brand-black);
-  color: var(--brand-white);
-  padding: 3rem 1.25rem;
-  border-bottom: 2px solid var(--brand-cyan);
-}
-
-.page-header h1 {
-  margin: 0 0 0.35rem;
-  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-}
-
-.page-header p {
-  margin: 0;
-  color: #a1a1aa;
-}
-
-.section {
-  padding: 3rem 1.25rem 4rem;
-}
-
-.legal-content p {
-  color: var(--muted);
-  line-height: 1.7;
-  margin: 0 0 1.15rem;
-}
-
-.back-link {
-  display: inline-block;
-  margin-top: 1rem;
-  color: var(--brand-black);
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 2px solid var(--brand-cyan);
-  padding-bottom: 2px;
-}
-
-.back-link:hover {
-  color: var(--brand-cyan-hover);
-}
-.legal-content h2 {
-  margin: 1.75rem 0 0.5rem;
-  font-size: 1.15rem;
-}
+main { max-width: 860px; margin: 0 auto; padding: 72px 24px 104px; }
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.12; }
+h2 { margin: 44px 0 10px; font-size: 1.5rem; }
+p { margin: 0; color: var(--texto); font-size: 1.15rem; line-height: 1.7; }
+h1 + p { margin-top: 16px; color: var(--suave); }
+p a { color: var(--marca-texto); overflow-wrap: anywhere; }
+@media (max-width: 800px) { main { padding: 48px 20px 72px; } }

@@ -1,0 +1,56 @@
+<dialog #dialogo aria-labelledby="cotizar-pregunta" (mousedown)="fondo($event)">
+  <div class="caja">
+    <div class="cabeza">
+      <span>Pedir cotización</span>
+      <button type="button" class="cerrar" (click)="cerrar()">Cerrar</button>
+    </div>
+    <div class="avance" aria-hidden="true">
+      @for (p of preguntas; track p) {
+        <i [class.hecho]="$index <= paso()"></i>
+      }
+    </div>
+
+    <div class="cuerpo">
+      <h2 #pregunta id="cotizar-pregunta" tabindex="-1">{{ preguntas[paso()] }}</h2>
+
+      @switch (paso()) {
+        @case (0) {
+          <div class="opciones">
+            @for (t of trabajos; track t) {
+              <button type="button" [attr.aria-pressed]="trabajo() === t" (click)="elegirTrabajo(t)">{{ t }}</button>
+            }
+          </div>
+        }
+        @case (1) {
+          <div class="opciones">
+            @for (l of lugares; track l) {
+              <button type="button" [attr.aria-pressed]="lugar() === l" (click)="elegirLugar(l)">{{ l }}</button>
+            }
+          </div>
+        }
+        @default {
+          <div class="final">
+            <div class="campos">
+              <label>Tu nombre<input type="text" autocomplete="name" [value]="nombre()" (input)="nombre.set($any($event.target).value)" /></label>
+              <label>Barrio o localidad<input type="text" autocomplete="address-level2" [value]="zona()" (input)="zona.set($any($event.target).value)" /></label>
+              <label>¿Qué hay que hacer?<textarea rows="3" [value]="detalle()" (input)="detalle.set($any($event.target).value)"></textarea></label>
+            </div>
+            <div class="vista">
+              <span>Tu mensaje</span>
+              <p>{{ mensaje() }}</p>
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    @if (paso() > 0) {
+      <div class="pie">
+        <button type="button" class="atras" (click)="ir(paso() - 1)">← Atrás</button>
+        @if (paso() === 2) {
+          <a class="enviar" [href]="enlace()" target="_blank" rel="noopener noreferrer" (click)="cerrar()">Seguir en WhatsApp</a>
+        }
+      </div>
+    }
+  </div>
+</dialog>

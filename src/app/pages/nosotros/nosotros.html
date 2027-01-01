@@ -1,0 +1,77 @@
+<header class="top">
+  <a class="marca" routerLink="/">
+    <img src="/images/newgie_icon.webp" alt="" width="38" height="38" />
+    NewGie
+  </a>
+  <a class="volver" routerLink="/">← Volver</a>
+  <button type="button" class="cotizar" appCotizar><span class="largo">Pedir cotización</span><span class="corto">Cotizar</span></button>
+</header>
+
+<main>
+<section class="portada">
+  <img style="object-position: 50% 22%" src="/images/obras/colgantes.webp" alt="Hall con luces colgantes instaladas por NewGie" fetchpriority="high" />
+  <div class="portada-panel">
+    <h1>NewGie es&nbsp;nueva.<br />Su gente, no.</h1>
+    <p>Un equipo de San Fernando para trabajos de electricidad y construcción.</p>
+  </div>
+  <a class="credito" routerLink="/obras/instalacion-luces-colgantes">Instalación de luces colgantes</a>
+</section>
+
+<section class="ancho presentacion">
+  <p class="frase">Abrimos hace <mark>2 años</mark>, con <mark>30 de experiencia</mark> sumada entre todos.</p>
+  <p>Combinamos oficio de obra con criterio técnico: tableros ordenados, instalaciones seguras y materiales confiables.</p>
+</section>
+@if (borrador) {
+  <div class="ancho">
+    <p class="pendiente">Falta confirmar: ¿siguen siendo 2 y 30 años? ¿Cómo empezó NewGie, quién la fundó y de dónde viene el nombre?</p>
+    <p class="pendiente">Sección para completar, “Quiénes somos”: foto, nombre, oficio y años de experiencia de cada persona. No aparece en la página hasta tener los datos.</p>
+  </div>
+}
+
+<section class="compromisos">
+  <div class="ancho con-foto">
+    <a class="en-obra" routerLink="/obras/torre-gran-atlantida">
+      <img src="/images/obras/equipo-andamio.jpeg" alt="Una persona con casco trabaja sobre un andamio, debajo del vitral" loading="lazy" />
+      <span>En obra, Gran Atlántida</span>
+    </a>
+    <div>
+    <h2>Lo que podés esperar de nosotros.</h2>
+    <ul>
+      @for (c of compromisos; track c.titulo) {
+        <li>
+          <h3>{{ c.titulo }}</h3>
+          <p>{{ c.texto }}</p>
+        </li>
+      }
+    </ul>
+    @if (borrador) {
+      <p class="pendiente">Falta confirmar: ¿hay una anécdota real de una obra donde hicieron algo que nadie les había pedido?</p>
+      <p class="pendiente">Falta confirmar: ¿quién aparece en la foto del andamio, es del equipo y está de acuerdo con salir en la web?</p>
+    }
+    </div>
+  </div>
+</section>
+
+<section class="hechas">
+  <div class="ancho">
+    <h2>Así puede quedar tu obra.</h2>
+    <p class="bajada">Tres trabajos para empezar a mirar.</p>
+    <div class="fotos">
+      @for (o of obras; track o.slug) {
+        <a [routerLink]="ruta(o.slug)">
+          <img [src]="o.foto" alt="" loading="lazy" />
+          <span>{{ o.nombre }}</span>
+        </a>
+      }
+    </div>
+    <a class="boton" routerLink="/obras">Ver los {{ total() }} trabajos</a>
+  </div>
+</section>
+
+<section class="ancho">
+  <app-resenas titulo="Qué opinan quienes ya nos contrataron" [cantidad]="2" />
+</section>
+
+</main>
+
+<app-pie />

@@ -1,0 +1,70 @@
+/* Bienvenida: la portada ocupa toda la primera pantalla, sin importar su tamaño. */
+.portada { height: calc(100svh - var(--barra)); min-height: 540px; }
+.portada-panel { padding-right: 0; padding-bottom: clamp(40px, 7svh, 96px); }
+.portada h1 { font-size: clamp(3rem, min(5.9vw, 12svh), 11rem); line-height: 1.12; }
+.portada p { max-width: min(25em, 44vw); font-size: clamp(1.15rem, 1.35vw, 1.7rem); }
+.portada .boton { font-size: clamp(1.05rem, 1.1vw, 1.4rem); }
+@media (min-width: 801px) { .portada > img { width: 76%; } .portada-panel { clip-path: polygon(0 0, 50% 0, 100% 100%, 0 100%); } }
+
+section[id] { scroll-margin-top: var(--barra); }
+h3 { font-size: 1.5rem; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+button.enlace { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+.enlace {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--marca);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+.enlace:hover { color: var(--marca-texto); }
+
+.caminos { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
+.camino img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 24px; }
+.camino:first-child img { object-position: center 72%; }
+.camino p { margin: 0 0 4px; color: var(--marca-texto); font-weight: 500; }
+.camino ul { list-style: none; padding: 0; margin: 14px 0 22px; color: var(--texto); line-height: 1.8; }
+
+.caso { background: var(--tinta); color: #fff; }
+.caso-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.fotos-caso { display: grid; gap: 10px; }
+.fotos-caso img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.bajada { margin: 18px 0 28px; color: #c8cece; font-size: 1.1rem; line-height: 1.65; }
+.caso app-ficha { display: block; margin-bottom: 28px; }
+
+.obras { padding: 64px 0; }
+.obras h2 { margin: 0 var(--margen) 32px; font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: 1.12; }
+
+.pasos { background: var(--claro); }
+.pasos ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
+}
+.pasos p { margin: 10px 0 0; color: var(--texto); line-height: 1.6; }
+
+blockquote { margin: 0 0 12px; font-size: 1.15rem; line-height: 1.55; }
+
+@media (max-width: 1000px) {
+  .caso-grid { grid-template-columns: 1fr; gap: 40px; }
+  .pasos ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* En celular entran cuatro enlaces. */
+@media (max-width: 800px) { .extra { display: none; } section[id] { scroll-margin-top: 100px; } }
+@media (max-width: 700px) {
+  .caminos { grid-template-columns: 1fr; margin-top: 36px; }
+  .obras { padding: 80px 0; }
+}
+
+@media (max-width: 800px) {
+  .portada { display: flex; flex-direction: column; height: auto; min-height: calc(100svh - 105px); }
+  .portada > img { flex: 1 1 0; min-height: 220px; }
+  .portada-panel { padding-right: 20px; padding-bottom: 92px; }
+  .portada p { max-width: 27em; margin: 16px 0 22px; }
+  .portada .boton { padding-inline: 18px; }
+}

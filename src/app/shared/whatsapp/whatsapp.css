@@ -1,0 +1,18 @@
+a {
+  position: fixed;
+  right: clamp(16px, 1.6vw, 36px);
+  bottom: clamp(16px, 1.6vw, 36px);
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: clamp(60px, 3.6vw, 80px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 30%);
+  transition: background 0.2s, scale 0.2s;
+}
+a:hover { background: #1fb85a; scale: 1.06; }
+a:focus-visible { outline: 3px solid #161616; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+svg { width: 54%; }
