@@ -1,14 +1,32 @@
 <div class="grupos" role="group" aria-label="Tipo de obra">
   @for (r of rubros; track r.id) {
-    <button type="button" [attr.aria-pressed]="rubro() === r.id" (click)="rubro.set(r.id)">{{ r.nombre }}</button>
+    <button type="button" [attr.aria-pressed]="rubro() === r.id" (click)="elegir(r.id)">{{ r.nombre }}</button>
   }
 </div>
-<div class="laminas">
+<div #fila class="laminas" [class.avanza]="sentido() === 1" [class.vuelve]="sentido() === -1">
   @for (l of laminas(); track l.slug) {
-    <a class="lamina" [routerLink]="l.ruta">
+    <a
+      class="lamina"
+      [class.primera]="$first"
+      [class.ultima]="$last"
+      [style.--turno]="sentido() === -1 ? $count - 1 - $index : $index"
+      [routerLink]="l.ruta"
+      animate.enter="entra"
+      animate.leave="sale"
+    >
       <img enCelular="200vw" [appFoto]="l.foto" [style.object-position]="l.enfoque" alt="" loading="lazy" />
       <span>{{ l.nombre }}</span>
     </a>
   }
 </div>
+<!-- Al llegar a la sección se bajan también las fotos del otro rubro, para que el cambio no muestre huecos. -->
+@defer (on viewport) {
+  <div hidden>
+    @for (l of otras(); track l.slug) {
+      <img enCelular="200vw" [appFoto]="l.foto" alt="" />
+    }
+  </div>
+} @placeholder {
+  <i></i>
+}
 <p class="todas"><a routerLink="/obras">Ver las {{ total() }} obras</a></p>

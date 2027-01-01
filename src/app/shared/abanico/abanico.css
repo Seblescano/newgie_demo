@@ -5,14 +5,27 @@
   min-height: 48px;
   padding: 0;
   border: 0;
-  border-bottom: 4px solid transparent;
+  position: relative;
   background: none;
   color: var(--suave);
   font: 500 1.35rem Jost, sans-serif;
   cursor: pointer;
 }
 .grupos button:hover { color: var(--tinta); }
-.grupos button[aria-pressed='true'] { border-color: var(--marca); color: var(--tinta); }
+.grupos button[aria-pressed='true'] { color: var(--tinta); }
+/* La línea sale de un rubro y entra en el otro. */
+.grupos button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--marca);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease-out;
+}
+.grupos button:first-child::after { transform-origin: right; }
+.grupos button[aria-pressed='true']::after { transform: none; }
 .grupos button:focus-visible { outline: 3px solid var(--marca-texto); outline-offset: 3px; }
 
 .todas { margin: 32px var(--margen) 0; }
@@ -31,7 +44,6 @@
 .laminas {
   --alto: clamp(380px, 60svh, 660px);
   display: flex;
-  gap: 8px;
   height: var(--alto);
   margin: 0 calc(var(--alto) * -0.14);
 }
@@ -39,6 +51,7 @@
   position: relative;
   flex: 1 1 0;
   min-width: 0;
+  margin-right: 8px;
   overflow: hidden;
   background: var(--tinta);
   color: #fff;
@@ -47,8 +60,8 @@
   transition: flex-grow 0.45s ease-out;
 }
 /* Las puntas pierden ancho por la inclinación: se les suma lo que queda fuera de cuadro. */
-.lamina:first-child { flex-basis: calc(var(--alto) * 0.15); }
-.lamina:last-child { flex-basis: calc(var(--alto) * 0.265 + 48px); }
+.lamina.primera { flex-basis: calc(var(--alto) * 0.15); }
+.lamina.ultima { flex-basis: calc(var(--alto) * 0.265 + 48px); margin-right: 0; }
 /* Se agranda apenas y con una pausa, para que cruzar el mouse no mueva todo. */
 .lamina:hover, .lamina:focus-visible { flex-grow: 1.8; transition-delay: 0.12s; }
 .lamina img {
@@ -75,9 +88,23 @@
   transform-origin: center;
 }
 /* Deja libre el lugar del botón fijo de WhatsApp. */
-.lamina:last-child span { padding-right: calc(var(--alto) * 0.25 + 96px); }
+.lamina.ultima span { padding-right: calc(var(--alto) * 0.25 + 96px); }
 .lamina:hover span, .lamina:focus-visible span { color: var(--marca); }
 .lamina:focus-visible { outline: 4px solid var(--marca); outline-offset: -4px; }
+
+/* Cambio de rubro: las obras de antes se cierran mientras las nuevas se abren, una detrás de otra. */
+.avanza .lamina, .vuelve .lamina { --demora: calc(var(--turno) * 55ms); }
+.avanza .entra, .vuelve .entra { animation: abrir 0.6s cubic-bezier(0.3, 0, 0.1, 1) var(--demora) backwards; }
+.avanza .sale, .vuelve .sale { animation: cerrar 0.6s cubic-bezier(0.3, 0, 0.1, 1) var(--demora) both; pointer-events: none; }
+.avanza .entra span, .vuelve .entra span { animation: nombre 0.3s ease-out calc(var(--demora) + 0.3s) backwards; }
+.sale span { opacity: 0; transition: opacity 0.15s; }
+.avanza .sale { order: -1; }
+.vuelve .sale { order: 1; }
+@keyframes abrir { from { flex-grow: 0; flex-basis: 0; margin-right: 0; } }
+@keyframes cerrar { to { flex-grow: 0; flex-basis: 0; margin-right: 0; } }
+@keyframes nombre { from { opacity: 0; } }
+@keyframes llegar { from { translate: 90px 0; } }
+@keyframes volver { from { translate: -90px 0; } }
 
 @media (max-width: 1100px) {
   .grupos { gap: 0 24px; margin-bottom: 20px; }
@@ -92,8 +119,19 @@
     scroll-padding: 20px;
     scrollbar-width: none;
   }
-  .lamina, .lamina:first-child, .lamina:last-child { flex: 0 0 min(78%, 400px); transform: none; scroll-snap-align: start; }
+  .lamina, .lamina.primera, .lamina.ultima { flex: 0 0 min(78%, 400px); margin: 0; transform: none; scroll-snap-align: start; }
   .lamina img { position: static; display: block; width: 100%; height: 52svh; transform: none; }
-  .lamina span, .lamina:last-child span { position: static; height: 72px; padding: 0 18px; transform: none; }
+  .lamina span, .lamina.ultima span { position: static; height: 72px; padding: 0 18px; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .lamina { transition: none; } }
+@media (max-width: 1100px) {
+  /* Son tarjetas que se deslizan: las nuevas llegan desde el lado de la pestaña elegida. */
+  .avanza .entra, .vuelve .entra { animation: llegar 0.45s cubic-bezier(0.2, 0, 0, 1) var(--demora) backwards; }
+  .vuelve .entra { animation-name: volver; }
+  .avanza .sale, .vuelve .sale { display: none; animation: none; }
+  .avanza .entra span, .vuelve .entra span { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamina, .grupos button::after { transition: none; }
+  .laminas .entra, .laminas .entra span { animation: none; }
+  .laminas .sale { display: none; animation: none; }
+}
