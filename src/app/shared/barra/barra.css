@@ -1,6 +1,8 @@
 /* Sin caja propia, para que la barra quede fija durante toda la página. */
 :host { display: contents; }
 header {
+  /* En el cambio de página la barra queda quieta: solo se funde el contenido. */
+  view-transition-name: barra;
   position: sticky;
   top: 0;
   z-index: 20;

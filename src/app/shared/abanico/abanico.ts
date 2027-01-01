@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProjectCategory } from '../../core/models/project.model';
 import { DataService } from '../../core/services/data';
@@ -20,6 +20,8 @@ export class Abanico {
   readonly rubros = RUBROS;
   readonly rubro = signal<ProjectCategory>('electricidad');
   private readonly fila = viewChild.required<ElementRef<HTMLElement>>('fila');
+  /** Recién al llegar a la sección se bajan las fotos del otro rubro: así no demoran la portada. */
+  readonly cerca = signal(false);
   readonly total = computed(() => this.data.projects().length);
 
   private readonly porRubro = computed(() => this.rubros.map((r) => ({ id: r.id, obras: this.obrasDe(r.id) })));
@@ -33,6 +35,19 @@ export class Abanico {
         .map((r) => ({ ...r.obras[i], visible: r.id === elegido })),
     }));
   });
+
+  constructor() {
+    const destruir = inject(DestroyRef);
+    afterNextRender(() => {
+      const vista = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        this.cerca.set(true);
+        vista.disconnect();
+      });
+      vista.observe(this.fila().nativeElement);
+      destruir.onDestroy(() => vista.disconnect());
+    });
+  }
 
   elegir(nuevo: ProjectCategory): void {
     if (nuevo === this.rubro()) return;

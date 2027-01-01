@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import { enfoqueObra, portadaObra } from '../src/app/core/obras.ts';
 import { PROYECTOS } from '../src/app/core/proyectos.ts';
 
-const CHICAS = [480, 960];
+const CHICAS = [480, 960, 1280];
 const fecha = (f) => statSync(f, { throwIfNoEntry: false })?.mtimeMs ?? 0;
 const falta = (destino, origen) => fecha(destino) < fecha(origen);
 const preparar = (f) => mkdirSync(dirname(f), { recursive: true });
@@ -18,6 +18,8 @@ for (const carpeta of ['obras', 'projects']) {
     const origen = `public${ruta}`;
     const { autoOrient } = await sharp(origen).metadata();
     anchos[ruta] = [autoOrient.width, ...CHICAS.filter((a) => a < autoOrient.width)];
+    // Las JPG también se pasan a WebP en tamaño completo: se ven igual y pesan menos.
+    if (!archivo.endsWith('.webp')) anchos[ruta].push(autoOrient.width);
     for (const ancho of anchos[ruta].slice(1)) {
       const destino = `public/images/chicas/${carpeta}/${archivo.replace(/\.\w+$/, '')}-${ancho}.webp`;
       if (!falta(destino, origen)) continue;

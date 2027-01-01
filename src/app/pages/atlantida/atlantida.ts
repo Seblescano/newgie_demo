@@ -4,6 +4,7 @@ import { DataService } from '../../core/services/data';
 import { Ficha } from '../../shared/ficha/ficha';
 import { Galeria } from '../../shared/galeria/galeria';
 import { Pie } from '../../shared/pie/pie';
+import { PORTADA } from '../../core/versiones';
 import { Foto } from '../../shared/directives/foto';
 import { Barra } from '../../shared/barra/barra';
 
@@ -14,6 +15,7 @@ import { Barra } from '../../shared/barra/barra';
   styleUrls: ['../../shared/base.css', '../obra/obra-comun.css', './atlantida.css'],
 })
 export class Atlantida {
+  readonly medida = PORTADA;
   /** Con ?borrador en la URL se ven las preguntas pendientes para NewGie. */
   readonly borrador = inject(ActivatedRoute).snapshot.queryParamMap.has('borrador');
 

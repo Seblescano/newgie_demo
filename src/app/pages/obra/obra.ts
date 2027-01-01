@@ -7,6 +7,7 @@ import { Ficha } from '../../shared/ficha/ficha';
 import { Galeria } from '../../shared/galeria/galeria';
 import { Pie } from '../../shared/pie/pie';
 import { enfoqueObra, fotosObra, portadaObra, rutaObra } from '../../core/obras';
+import { PORTADA } from '../../core/versiones';
 import { Foto } from '../../shared/directives/foto';
 import { Barra } from '../../shared/barra/barra';
 
@@ -17,6 +18,7 @@ import { Barra } from '../../shared/barra/barra';
   styleUrls: ['../../shared/base.css', './obra-comun.css', './obra.css'],
 })
 export class Obra {
+  readonly medida = PORTADA;
   private readonly data = inject(DataService);
   private readonly route = inject(ActivatedRoute);
   private readonly slug = toSignal(this.route.paramMap.pipe(map((p) => p.get('slug') ?? '')), {

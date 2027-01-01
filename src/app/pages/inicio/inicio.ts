@@ -6,6 +6,7 @@ import { Cotizar } from '../../shared/cotizar/cotizacion';
 import { Ficha } from '../../shared/ficha/ficha';
 import { Pie } from '../../shared/pie/pie';
 import { Resenas } from '../../shared/resenas/resenas';
+import { PORTADA_INICIO } from '../../core/versiones';
 import { Foto } from '../../shared/directives/foto';
 import { Barra } from '../../shared/barra/barra';
 import { Preguntas } from '../../shared/preguntas/preguntas';
@@ -17,6 +18,7 @@ import { Preguntas } from '../../shared/preguntas/preguntas';
   styleUrls: ['../../shared/base.css', './inicio.css'],
 })
 export class Inicio {
+  readonly medida = PORTADA_INICIO;
   readonly caminos = [
     {
       id: 'hogar',

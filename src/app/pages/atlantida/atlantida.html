@@ -1,8 +1,8 @@
 <app-barra />
 
-<main>
+<main id="contenido">
 <section class="portada">
-  <img appFoto="/images/obras/vitral-terminado.jpeg" alt="El vitral encendido, visto entre las columnas del hall" enCelular="200vw" fetchpriority="high" />
+  <img appFoto="/images/obras/vitral-terminado.jpeg" alt="El vitral encendido, visto entre las columnas del hall" [enCelular]="medida.celular" [enEscritorio]="medida.escritorio" fetchpriority="high" />
   <div class="portada-panel">
     <a class="volver" routerLink="/obras">← Todas las obras</a>
     <h1>Torre de vivienda Gran Atlántida</h1>
@@ -56,8 +56,8 @@
       }
     </div>
     <div class="fila">
-      <img appFoto="/images/projects/interior1.jpeg" alt="Estar con biblioteca iluminada y lámpara colgante" loading="lazy" />
-      <img appFoto="/images/projects/interior2.jpeg" alt="Dormitorio con muebles de madera a medida" loading="lazy" />
+      <img appFoto="/images/projects/interior1.jpeg" alt="Estar con biblioteca iluminada y lámpara colgante" enEscritorio="40vw" loading="lazy" />
+      <img appFoto="/images/projects/interior2.jpeg" alt="Dormitorio con muebles de madera a medida" enEscritorio="40vw" loading="lazy" />
     </div>
   </div>
 </section>

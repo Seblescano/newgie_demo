@@ -1,6 +1,6 @@
 <app-barra />
 
-<main>
+<main id="contenido">
   <h1>Todas las obras.</h1>
   <div class="filtros" role="group" aria-label="Tipo de obra">
     @for (f of filtros(); track f.id) {
@@ -11,7 +11,7 @@
   <div class="tarjetas">
     @for (o of obras(); track o.slug) {
       <a class="tarjeta" [routerLink]="o.ruta">
-        <img [appFoto]="o.foto" alt="" loading="lazy" />
+        <img [appFoto]="o.foto" enEscritorio="max(45vw, 700px)" alt="" loading="lazy" />
         <h2>{{ o.nombre }}</h2>
       </a>
     }

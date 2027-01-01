@@ -1,8 +1,8 @@
 <app-barra />
 
-<main>
+<main id="contenido">
 <section class="portada">
-  <img appFoto="/images/obras/vitral-encendido.jpeg" alt="Vitral iluminado en el hall de la torre Gran Atlántida" fetchpriority="high" />
+  <img appFoto="/images/obras/vitral-encendido.jpeg" alt="Vitral iluminado en el hall de la torre Gran Atlántida" [enCelular]="medida.celular" [enEscritorio]="medida.escritorio" fetchpriority="high" />
   <div class="portada-panel">
     <h1>Electricidad<br />y obra,<br />bien hechas.</h1>
     <p class="respaldo">Electricistas matriculados, con 30 años de experiencia sumada en el equipo.</p>
@@ -21,7 +21,7 @@
     <div class="caminos">
       @for (c of caminos; track c.id) {
         <article class="camino" appReveal>
-          <img [appFoto]="'/images/obras/' + c.id + '.webp'" [alt]="'Trabajo de NewGie: ' + c.titulo" loading="lazy" />
+          <img [appFoto]="'/images/obras/' + c.id + '.webp'" [alt]="'Trabajo de NewGie: ' + c.titulo" enEscritorio="700px" loading="lazy" />
           <div>
           <p>{{ c.etiqueta }}</p>
           <h3>{{ c.titulo }}</h3>
@@ -41,8 +41,8 @@
 <section class="caso" id="atlantida">
   <div class="ancho caso-grid">
     <div class="fotos-caso">
-      <img appFoto="/images/obras/vitral-terminado.jpeg" alt="El vitral encendido, visto entre las columnas del hall" loading="lazy" />
-      <img appFoto="/images/obras/vitral-en-obra.jpeg" alt="Una persona con casco trabaja en el vitral durante la obra" loading="lazy" />
+      <img appFoto="/images/obras/vitral-terminado.jpeg" alt="El vitral encendido, visto entre las columnas del hall" enEscritorio="700px" loading="lazy" />
+      <img appFoto="/images/obras/vitral-en-obra.jpeg" alt="Una persona con casco trabaja en el vitral durante la obra" enEscritorio="700px" loading="lazy" />
     </div>
     <div>
       <h2>Gran Atlántida</h2>

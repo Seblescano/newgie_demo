@@ -12,7 +12,9 @@ section[id] { scroll-margin-top: var(--barra); }
 h3 { font-size: 1.5rem; }
 figure { margin: 0; }
 figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
-button.enlace { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+button.enlace { position: relative; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+/* Zona de toque más alta que el texto, sin mover nada. */
+button.enlace::after { content: ''; position: absolute; inset: -14px -8px; }
 .enlace {
   color: inherit;
   font-weight: 500;

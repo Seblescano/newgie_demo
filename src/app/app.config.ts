@@ -9,11 +9,15 @@ import {
   IsActiveMatchOptions,
   provideRouter,
   Router,
+  TitleStrategy,
   withInMemoryScrolling,
+  withPreloading,
   withRouterConfig,
   withViewTransitions,
 } from '@angular/router';
 import { routes } from './app.routes';
+import { Metadatos } from './core/metadatos';
+import { Precarga } from './core/precarga';
 
 const sameRouteMatchOptions: IsActiveMatchOptions = {
   paths: 'exact',
@@ -29,12 +33,16 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(() =>
       inject(ViewportScroller).setOffset(() => [0, document.querySelector<HTMLElement>('app-barra header')?.offsetHeight ?? 0])
     ),
+    { provide: TitleStrategy, useExisting: Metadatos },
     provideRouter(
       routes,
+      withPreloading(Precarga),
       withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
       // Permite volver a tocar "Servicios" después de haber bajado por la página.
       withRouterConfig({ onSameUrlNavigation: 'reload' }),
       withViewTransitions({
+        // La primera página se muestra de una; la transición es para pasar de una a otra.
+        skipInitialTransition: true,
         onViewTransitionCreated: ({ transition }) => {
           // El navegador aborta la animación si la pestaña queda oculta; no es un fallo
           transition.ready.catch(() => {});

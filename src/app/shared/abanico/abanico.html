@@ -8,8 +8,10 @@
   @for (l of laminas(); track $index) {
     <a class="lamina" [class.primera]="$first" [class.ultima]="$last" [routerLink]="l.ruta">
       @for (o of l.obras; track o.slug) {
-        <img enCelular="200vw" [appFoto]="o.foto" [style.object-position]="o.enfoque" [class.visible]="o.visible" alt="" loading="lazy" />
-        <span [class.visible]="o.visible" [attr.aria-hidden]="!o.visible">{{ o.nombre }}</span>
+        @if (o.visible || cerca()) {
+          <img enCelular="80vh" enEscritorio="max(60vw, 900px)" [appFoto]="o.foto" [style.object-position]="o.enfoque" [class.visible]="o.visible" alt="" loading="lazy" />
+          <span [class.visible]="o.visible" [attr.aria-hidden]="!o.visible">{{ o.nombre }}</span>
+        }
       }
     </a>
   }

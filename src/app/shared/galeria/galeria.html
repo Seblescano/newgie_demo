@@ -3,7 +3,7 @@
       <div class="fila">
         @for (f of fila.fotos; track f.src) {
           <button type="button" [style.aspect-ratio]="f.prop" [style.flex-grow]="f.prop * 100" [attr.aria-label]="'Ampliar foto ' + (f.i + 1) + ' de ' + fotos().length" (click)="abrir(f.i)">
-            <img [appFoto]="f.src" [enCelular]="(f.prop / fila.suma) * 100 + 'vw'" [alt]="titulo() + ', foto ' + (f.i + 1)" (load)="cargada(f.src, $event)" />
+            <img [appFoto]="f.src" [enCelular]="(f.prop / fila.suma) * 100 + 'vw'" [enEscritorio]="(f.prop / fila.suma) * 66 + 'vw'" [alt]="titulo() + ', foto ' + (f.i + 1)" (load)="cargada(f.src, $event)" />
           </button>
         }
       </div>

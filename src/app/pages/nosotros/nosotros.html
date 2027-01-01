@@ -1,8 +1,8 @@
 <app-barra />
 
-<main>
+<main id="contenido">
 <section class="portada">
-  <img style="object-position: 50% 22%" appFoto="/images/obras/colgantes.webp" alt="Hall con luces colgantes instaladas por NewGie" enCelular="200vw" fetchpriority="high" />
+  <img style="object-position: 50% 22%" appFoto="/images/obras/colgantes.webp" alt="Hall con luces colgantes instaladas por NewGie" [enCelular]="medida.celular" [enEscritorio]="medida.escritorio" fetchpriority="high" />
   <div class="portada-panel">
     <h1>NewGie es&nbsp;nueva.<br />Su gente, no.</h1>
     <p>Un equipo de San Fernando para trabajos de electricidad y construcción.</p>
@@ -24,7 +24,7 @@
 <section class="compromisos">
   <div class="ancho con-foto">
     <a class="en-obra" routerLink="/obras/torre-gran-atlantida">
-      <img appFoto="/images/obras/equipo-andamio.jpeg" alt="Una persona con casco trabaja sobre un andamio, debajo del vitral" loading="lazy" />
+      <img appFoto="/images/obras/equipo-andamio.jpeg" alt="Una persona con casco trabaja sobre un andamio, debajo del vitral" enEscritorio="700px" loading="lazy" />
       <span>En obra, Gran Atlántida</span>
     </a>
     <div>
@@ -51,7 +51,7 @@
     <div class="fotos">
       @for (o of obras; track o.slug) {
         <a [routerLink]="ruta(o.slug)">
-          <img [appFoto]="o.foto" alt="" loading="lazy" />
+          <img [appFoto]="o.foto" enEscritorio="max(45vw, 800px)" alt="" loading="lazy" />
           <span>{{ o.nombre }}</span>
         </a>
       }

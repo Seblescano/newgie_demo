@@ -4,6 +4,7 @@ import { DataService } from '../../core/services/data';
 import { rutaObra } from '../../core/obras';
 import { Pie } from '../../shared/pie/pie';
 import { Resenas } from '../../shared/resenas/resenas';
+import { PORTADA } from '../../core/versiones';
 import { Foto } from '../../shared/directives/foto';
 import { Barra } from '../../shared/barra/barra';
 
@@ -14,6 +15,7 @@ import { Barra } from '../../shared/barra/barra';
   styleUrls: ['../../shared/base.css', './nosotros.css'],
 })
 export class Nosotros {
+  readonly medida = PORTADA;
   /** Con ?borrador en la URL se ven las preguntas pendientes para NewGie. */
   readonly borrador = inject(ActivatedRoute).snapshot.queryParamMap.has('borrador');
 

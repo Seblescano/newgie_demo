@@ -16,6 +16,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Recibe el foco al cambiar de página, sin recuadro porque no es un control. */
+main:focus { outline: none; }
+
 /* Cambio de página: un fundido corto. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
