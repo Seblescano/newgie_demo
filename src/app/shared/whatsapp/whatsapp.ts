@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Despeje } from './despejar';
 
 /** Botones fijos de WhatsApp y de preguntas frecuentes, presentes en todas las páginas. */
 @Component({
   selector: 'app-whatsapp',
   imports: [RouterLink],
+  host: { '[class.despejado]': 'despeje.activo()' },
   template: `
     <a class="chat" [href]="enlace" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -22,6 +24,7 @@ import { RouterLink } from '@angular/router';
   styleUrl: './whatsapp.css',
 })
 export class Whatsapp {
+  readonly despeje = inject(Despeje);
   readonly enlace =
     'https://wa.me/5491151035503?text=' + encodeURIComponent('Hola NewGie, quiero hacer una consulta.');
 }

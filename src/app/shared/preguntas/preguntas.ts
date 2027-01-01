@@ -11,6 +11,10 @@ import { Cotizar } from '../cotizar/cotizacion';
 export class Preguntas {
   readonly preguntas = [
     {
+      pregunta: '¿Qué trabajos hacen?',
+      respuesta: 'Electricidad, iluminación, agua y cañerías, remodelaciones, obra nueva y mantenimiento. Trabajamos en casas, edificios, hoteles, comercios e industrias.',
+    },
+    {
       pregunta: '¿Tienen electricistas matriculados?',
       respuesta: 'Sí. Hacen tableros, iluminación LED, sistemas de emergencia y fuerza motriz, con normas de seguridad.',
     },

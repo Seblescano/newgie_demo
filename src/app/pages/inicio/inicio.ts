@@ -10,10 +10,11 @@ import { PORTADA_INICIO } from '../../core/versiones';
 import { Foto } from '../../shared/directives/foto';
 import { Barra } from '../../shared/barra/barra';
 import { Preguntas } from '../../shared/preguntas/preguntas';
+import { Despejar } from '../../shared/whatsapp/despejar';
 
 @Component({
   selector: 'app-inicio',
-  imports: [Barra, Foto, Abanico, Cotizar, Ficha, Pie, Preguntas, Resenas, Reveal, RouterLink],
+  imports: [Barra, Foto, Abanico, Cotizar, Ficha, Pie, Preguntas, Resenas, Reveal, RouterLink, Despejar],
   templateUrl: './inicio.html',
   styleUrls: ['../../shared/base.css', './inicio.css'],
 })

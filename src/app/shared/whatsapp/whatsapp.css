@@ -6,7 +6,9 @@
   z-index: 15;
   display: grid;
   gap: 8px;
+  transition: opacity 0.4s, visibility 0.4s;
 }
+@media (max-width: 800px) { :host(.despejado) { opacity: 0; visibility: hidden; } }
 a {
   position: relative;
   display: grid;
@@ -47,4 +49,4 @@ a:focus-visible span { opacity: 1; }
   .dudas:hover { background: #007a77; }
   a:hover span { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { a, span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :host, a, span { transition: none; } }
