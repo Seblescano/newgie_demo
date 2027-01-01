@@ -57,5 +57,5 @@ writeFileSync(
 );
 writeFileSync(`${SALIDA}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${SITIO}/sitemap.xml\n`);
 
-// Para direcciones que no existen: Vercel responde 404 con este archivo y Google no las guarda.
+// Para direcciones que no existen: vercel.json las manda a este archivo y Google no las guarda.
 writeFileSync(`${SALIDA}/404.html`, cambiar(base, /<\/head>/, '<meta name="robots" content="noindex"></head>'));
