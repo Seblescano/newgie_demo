@@ -31,7 +31,7 @@ export class Galeria {
     const fotos = this.fotos().map((src, i) => ({ src, i, prop: this.proporciones()[src] ?? 0.75 }));
     const { ancho, alto } = this.ventana();
     // Mismo alto de barra que --barra en base.css.
-    const barra = ancho > 800 ? Math.min(100, Math.max(72, ancho * 0.042)) : 60;
+    const barra = ancho > 800 ? Math.min(100, Math.max(72, ancho * 0.042)) : 110;
     const total = (ancho - 2 * Math.min(96, Math.max(20, ancho * 0.06))) * (ancho > 800 ? 0.64 : 1);
     let mejor = { area: 0, filas: [] as { suma: number; fotos: typeof fotos }[] };
 

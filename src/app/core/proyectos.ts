@@ -86,9 +86,9 @@ export const PROYECTOS: Project[] = [
     duration: 'Según proyecto',
     location: 'Buenos Aires',
     type: 'Iluminación',
-    coverImage: '/images/projects/ILUMINACION04.jpeg',
+    coverImage: '/images/projects/ILUMINACION05.jpeg',
     gallery: [
-      '/images/projects/ILUMINACION05.jpeg',
+      '/images/projects/ILUMINACION04.jpeg',
     ],
     featured: true,
   },

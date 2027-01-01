@@ -1,11 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { Cotizar } from '../../shared/cotizar/cotizacion';
+import { Router } from '@angular/router';
 import { Pie } from '../../shared/pie/pie';
+import { Barra } from '../../shared/barra/barra';
 
 @Component({
   selector: 'app-legal',
-  imports: [Cotizar, Pie, RouterLink],
+  imports: [Barra, Pie],
   templateUrl: './legal.html',
   styleUrls: ['../../shared/base.css', './legal.css'],
 })

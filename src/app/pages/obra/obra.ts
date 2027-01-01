@@ -3,16 +3,16 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { DataService } from '../../core/services/data';
-import { Cotizar } from '../../shared/cotizar/cotizacion';
 import { Ficha } from '../../shared/ficha/ficha';
 import { Galeria } from '../../shared/galeria/galeria';
 import { Pie } from '../../shared/pie/pie';
 import { enfoqueObra, fotosObra, portadaObra, rutaObra } from '../../core/obras';
 import { Foto } from '../../shared/directives/foto';
+import { Barra } from '../../shared/barra/barra';
 
 @Component({
   selector: 'app-obra',
-  imports: [Foto, Cotizar, Ficha, Galeria, Pie, RouterLink],
+  imports: [Barra, Foto, Ficha, Galeria, Pie, RouterLink],
   templateUrl: './obra.html',
   styleUrls: ['../../shared/base.css', './obra-comun.css', './obra.css'],
 })

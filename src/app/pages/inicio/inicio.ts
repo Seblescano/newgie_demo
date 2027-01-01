@@ -7,10 +7,12 @@ import { Ficha } from '../../shared/ficha/ficha';
 import { Pie } from '../../shared/pie/pie';
 import { Resenas } from '../../shared/resenas/resenas';
 import { Foto } from '../../shared/directives/foto';
+import { Barra } from '../../shared/barra/barra';
+import { Preguntas } from '../../shared/preguntas/preguntas';
 
 @Component({
   selector: 'app-inicio',
-  imports: [Foto, Abanico, Cotizar, Ficha, Pie, Resenas, Reveal, RouterLink],
+  imports: [Barra, Foto, Abanico, Cotizar, Ficha, Pie, Preguntas, Resenas, Reveal, RouterLink],
   templateUrl: './inicio.html',
   styleUrls: ['../../shared/base.css', './inicio.css'],
 })

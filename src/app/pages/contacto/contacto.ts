@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Cotizar } from '../../shared/cotizar/cotizacion';
 import { Pie } from '../../shared/pie/pie';
+import { Barra } from '../../shared/barra/barra';
 
 @Component({
   selector: 'app-contacto',
-  imports: [Cotizar, Pie, RouterLink],
+  imports: [Barra, Cotizar, Pie],
   templateUrl: './contacto.html',
   styleUrls: ['../../shared/base.css', './contacto.css'],
 })

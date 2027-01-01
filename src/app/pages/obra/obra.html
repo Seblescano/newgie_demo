@@ -1,17 +1,11 @@
-<header class="top">
-  <a class="marca" routerLink="/">
-    <img src="/images/newgie_icon.webp" alt="" width="38" height="38" />
-    NewGie
-  </a>
-  <a class="volver" routerLink="/obras">← Obras</a>
-  <button type="button" class="cotizar" appCotizar><span class="largo">Pedir cotización</span><span class="corto">Cotizar</span></button>
-</header>
+<app-barra />
 
 @for (v of vista(); track v.obra.slug) {
   <main>
   <section class="portada">
     <img [appFoto]="portada(v.obra)" [style.object-position]="enfoque(v.obra)" [alt]="v.obra.title" enCelular="200vw" fetchpriority="high" />
     <div class="portada-panel">
+      <a class="volver" routerLink="/obras">← Todas las obras</a>
       <h1>{{ v.obra.title }}</h1>
     </div>
   </section>

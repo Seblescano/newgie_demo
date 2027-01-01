@@ -1,6 +1,6 @@
 /* Bienvenida: la portada ocupa toda la primera pantalla, sin importar su tamaño. */
 .portada { height: calc(100svh - var(--barra)); min-height: 540px; }
-.portada-panel { padding-right: 0; padding-bottom: clamp(40px, 7svh, 96px); }
+.portada-panel { padding-right: 0; }
 .portada h1 { font-size: clamp(3rem, min(5.9vw, 12svh), 11rem); line-height: 1.12; }
 .portada p { text-wrap: balance; max-width: min(25em, 44vw); font-size: clamp(1.15rem, 1.35vw, 1.7rem); }
 .portada .respaldo { margin-bottom: 0; color: #fff; font-weight: 500; }
@@ -56,8 +56,6 @@ blockquote { margin: 0 0 12px; font-size: 1.15rem; line-height: 1.55; }
   .caso-grid { grid-template-columns: 1fr; gap: 40px; }
   .pasos ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* En celular entran cuatro enlaces. */
-@media (max-width: 800px) { .extra { display: none; } section[id] { scroll-margin-top: 100px; } }
 @media (max-width: 700px) {
   .caminos { grid-template-columns: 1fr; margin-top: 36px; }
   .obras { padding: 80px 0; }

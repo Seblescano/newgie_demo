@@ -1,0 +1,15 @@
+<section class="ancho">
+  <div>
+    <h2>Antes de empezar.</h2>
+    <p>Si tu duda no está acá, contanos qué necesitás y lo vemos.</p>
+    <button type="button" class="boton" appCotizar>Pedir cotización</button>
+  </div>
+  <div>
+    @for (p of preguntas; track p.pregunta) {
+      <details [open]="$first">
+        <summary>{{ p.pregunta }}</summary>
+        <p>{{ p.respuesta }}</p>
+      </details>
+    }
+  </div>
+</section>

@@ -1,15 +1,15 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DataService } from '../../core/services/data';
-import { Cotizar } from '../../shared/cotizar/cotizacion';
 import { rutaObra } from '../../core/obras';
 import { Pie } from '../../shared/pie/pie';
 import { Resenas } from '../../shared/resenas/resenas';
 import { Foto } from '../../shared/directives/foto';
+import { Barra } from '../../shared/barra/barra';
 
 @Component({
   selector: 'app-nosotros',
-  imports: [Foto, Cotizar, Pie, Resenas, RouterLink],
+  imports: [Barra, Foto, Pie, Resenas, RouterLink],
   templateUrl: './nosotros.html',
   styleUrls: ['../../shared/base.css', './nosotros.css'],
 })

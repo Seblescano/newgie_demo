@@ -6,13 +6,14 @@ import { Cotizar } from '../../shared/cotizar/cotizacion';
 import { RUBROS, nombreObra, portadaObra, rutaObra } from '../../core/obras';
 import { Pie } from '../../shared/pie/pie';
 import { Foto } from '../../shared/directives/foto';
+import { Barra } from '../../shared/barra/barra';
 
 const TANDA = 12;
 
 /** Todas las obras, con filtro por rubro y de a tandas para que la página no se haga eterna. */
 @Component({
   selector: 'app-obras',
-  imports: [Foto, Cotizar, Pie, RouterLink],
+  imports: [Barra, Foto, Cotizar, Pie, RouterLink],
   templateUrl: './obras.html',
   styleUrls: ['../../shared/base.css', './obras.css'],
 })

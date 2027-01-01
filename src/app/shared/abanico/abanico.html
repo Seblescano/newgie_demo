@@ -6,7 +6,7 @@
 <div class="laminas">
   @for (l of laminas(); track l.slug) {
     <a class="lamina" [routerLink]="l.ruta">
-      <img enCelular="200vw" [appFoto]="l.foto" alt="" loading="lazy" />
+      <img enCelular="200vw" [appFoto]="l.foto" [style.object-position]="l.enfoque" alt="" loading="lazy" />
       <span>{{ l.nombre }}</span>
     </a>
   }

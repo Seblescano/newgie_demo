@@ -1,21 +1,8 @@
-<header class="top">
-  <a class="marca" routerLink="/">
-    <img src="/images/newgie_icon.webp" alt="" width="38" height="38" />
-    NewGie
-  </a>
-  <nav aria-label="Secciones">
-    <button type="button" (click)="ir('servicios')">Servicios</button>
-    <button type="button" (click)="ir('obras')">Obras</button>
-    <a routerLink="/nosotros">Nosotros</a>
-    <button type="button" class="extra" (click)="ir('resenas')">Reseñas</button>
-    <a routerLink="/contacto">Contacto</a>
-  </nav>
-  <button type="button" class="cotizar" appCotizar><span class="largo">Pedir cotización</span><span class="corto">Cotizar</span></button>
-</header>
+<app-barra />
 
 <main>
 <section class="portada">
-  <img appFoto="/images/projects/interior2.jpeg" alt="Dormitorio con muebles a medida e iluminación en Gran Atlántida" enCelular="200vw" fetchpriority="high" />
+  <img appFoto="/images/obras/vitral-encendido.jpeg" alt="Vitral iluminado en el hall de la torre Gran Atlántida" fetchpriority="high" />
   <div class="portada-panel">
     <h1>Electricidad<br />y obra,<br />bien hechas.</h1>
     <p class="respaldo">Electricistas matriculados, con 30 años de experiencia sumada en el equipo.</p>
@@ -25,7 +12,7 @@
       <button type="button" class="boton borde" (click)="ir('obras')">Ver obras</button>
     </div>
   </div>
-  <a class="credito" routerLink="/obras/interiorismo-departamento-gran-atlantida">Departamento en Gran Atlántida</a>
+  <a class="credito" routerLink="/obras/torre-gran-atlantida">Torre Gran Atlántida</a>
 </section>
 
 <section class="servicios" id="servicios">
@@ -91,6 +78,8 @@
 <section id="resenas">
   <div class="ancho"><app-resenas /></div>
 </section>
+
+<app-preguntas />
 
 </main>
 

@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProjectCategory } from '../../core/models/project.model';
 import { DataService } from '../../core/services/data';
-import { RUBROS, nombreObra, portadaObra, rutaObra } from '../../core/obras';
+import { RUBROS, enfoqueObra, nombreObra, portadaObra, rutaObra } from '../../core/obras';
 import { Foto } from '../directives/foto';
 
 /** Con más láminas quedan angostas y cuesta elegir. El resto de las obras está en /obras. */
@@ -28,6 +28,6 @@ export class Abanico {
       .filter((o) => o.category === this.rubro())
       .sort((a, b) => Number(b.featured) - Number(a.featured))
       .slice(0, MAXIMO)
-      .map((o) => ({ slug: o.slug, nombre: nombreObra(o), foto: portadaObra(o), ruta: rutaObra(o.slug) }))
+      .map((o) => ({ slug: o.slug, nombre: nombreObra(o), foto: portadaObra(o), enfoque: enfoqueObra(o), ruta: rutaObra(o.slug) }))
   );
 }

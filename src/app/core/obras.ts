@@ -28,7 +28,7 @@ export const fotosObra = (obra: Project): string[] => [obra.coverImage, ...obra.
 
 /** Qué parte de la foto se ve cuando la portada la recorta. Sin dato, el centro. */
 const ENFOQUES: Record<string, string> = {
-  'instalacion-luces-colgantes': '50% 22%',
+  'instalacion-luces-colgantes': '50% 38%',
   'remodelacion-bano': '50% 72%',
 };
 

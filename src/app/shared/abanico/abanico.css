@@ -48,7 +48,7 @@
 }
 /* Las puntas pierden ancho por la inclinación: se les suma lo que queda fuera de cuadro. */
 .lamina:first-child { flex-basis: calc(var(--alto) * 0.15); }
-.lamina:last-child { flex-basis: calc(var(--alto) * 0.265); }
+.lamina:last-child { flex-basis: calc(var(--alto) * 0.265 + 48px); }
 /* Se agranda apenas y con una pausa, para que cruzar el mouse no mueva todo. */
 .lamina:hover, .lamina:focus-visible { flex-grow: 1.8; transition-delay: 0.12s; }
 .lamina img {
@@ -74,7 +74,8 @@
   transform: skewX(-14deg);
   transform-origin: center;
 }
-.lamina:last-child span { padding-right: calc(var(--alto) * 0.25); }
+/* Deja libre el lugar del botón fijo de WhatsApp. */
+.lamina:last-child span { padding-right: calc(var(--alto) * 0.25 + 96px); }
 .lamina:hover span, .lamina:focus-visible span { color: var(--marca); }
 .lamina:focus-visible { outline: 4px solid var(--marca); outline-offset: -4px; }
 

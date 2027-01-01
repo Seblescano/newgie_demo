@@ -1,12 +1,124 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist/newgie-demo/browser",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/obras",
+      "permanent": true
+    },
+    {
+      "source": "/projects/p1",
+      "destination": "/obras/habitacion-doble-hotel",
+      "permanent": true
+    },
+    {
+      "source": "/projects/p2",
+      "destination": "/obras/habitacion-singular-hotel",
+      "permanent": true
+    },
+    {
+      "source": "/projects/p3",
+      "destination": "/obras/torre-gran-atlantida",
+      "permanent": true
+    },
+    {
+      "source": "/projects/p4",
+      "destination": "/obras/caneria-iluminacion-daisa",
+      "permanent": true
+    },
+    {
+      "source": "/projects/p5",
+      "destination": "/obras/instalacion-luces-colgantes",
+      "permanent": true
+    },
+    {
+      "source": "/projects/p6",
+      "destination": "/obras/luminarias-led-temporizadores",
+      "permanent": true
+    },
+    {
+      "source": "/projects/p7",
+      "destination": "/obras/sensores-movimiento",
+      "permanent": true
+    },
+    {
+      "source": "/projects/p8",
+      "destination": "/obras/remodelacion-bano",
+      "permanent": true
+    },
+    {
+      "source": "/projects/p9",
+      "destination": "/obras/senalizacion-emergencia",
+      "permanent": true
+    },
+    {
+      "source": "/projects/p10",
+      "destination": "/obras/equipamiento-cocina",
+      "permanent": true
+    },
+    {
+      "source": "/projects/p11",
+      "destination": "/obras/interiorismo-departamento-gran-atlantida",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:id",
+      "destination": "/obras",
+      "permanent": true
+    },
+    {
+      "source": "/proyectos",
+      "destination": "/obras",
+      "permanent": true
+    },
+    {
+      "source": "/proyectos/:slug",
+      "destination": "/obras/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/politica-de-privacidad",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terminos",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }
