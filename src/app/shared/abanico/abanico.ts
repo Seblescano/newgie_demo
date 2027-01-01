@@ -3,13 +3,14 @@ import { RouterLink } from '@angular/router';
 import { ProjectCategory } from '../../core/models/project.model';
 import { DataService } from '../../core/services/data';
 import { RUBROS, nombreObra, portadaObra, rutaObra } from '../../core/obras';
+import { Foto } from '../directives/foto';
 
 /** Con más láminas quedan angostas y cuesta elegir. El resto de las obras está en /obras. */
 const MAXIMO = 5;
 
 @Component({
   selector: 'app-abanico',
-  imports: [RouterLink],
+  imports: [Foto, RouterLink],
   templateUrl: './abanico.html',
   styleUrl: './abanico.css',
 })

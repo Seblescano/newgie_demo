@@ -5,10 +5,11 @@ import { Cotizar } from '../../shared/cotizar/cotizacion';
 import { rutaObra } from '../../core/obras';
 import { Pie } from '../../shared/pie/pie';
 import { Resenas } from '../../shared/resenas/resenas';
+import { Foto } from '../../shared/directives/foto';
 
 @Component({
   selector: 'app-nosotros',
-  imports: [Cotizar, Pie, Resenas, RouterLink],
+  imports: [Foto, Cotizar, Pie, Resenas, RouterLink],
   templateUrl: './nosotros.html',
   styleUrls: ['../../shared/base.css', './nosotros.css'],
 })

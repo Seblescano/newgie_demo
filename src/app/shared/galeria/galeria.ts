@@ -1,4 +1,5 @@
 import { Component, ElementRef, computed, input, signal, viewChild } from '@angular/core';
+import { Foto } from '../directives/foto';
 
 /** Alto del bloque por cada unidad de ancho, cuando todas las filas miden lo mismo de ancho. */
 function altoRelativo(filas: { suma: number }[]): number {
@@ -8,6 +9,7 @@ function altoRelativo(filas: { suma: number }[]): number {
 /** Muestra todas las fotos juntas, sin recortarlas, en una sola pantalla. Al tocar una se amplía. */
 @Component({
   selector: 'app-galeria',
+  imports: [Foto],
   templateUrl: './galeria.html',
   styleUrl: './galeria.css',
   host: { '(window:resize)': 'medir()' },
@@ -16,6 +18,8 @@ export class Galeria {
   readonly fotos = input.required<string[]>();
   readonly titulo = input.required<string>();
   readonly actual = signal(0);
+  /** La foto ampliada se baja recién al abrirla. */
+  readonly abierto = signal(false);
 
   private readonly visor = viewChild.required<ElementRef<HTMLDialogElement>>('visor');
   private readonly ventana = signal({ ancho: innerWidth, alto: innerHeight });
@@ -59,6 +63,7 @@ export class Galeria {
 
   abrir(i: number): void {
     this.actual.set(i);
+    this.abierto.set(true);
     this.visor().nativeElement.showModal();
   }
 

@@ -18,7 +18,7 @@
   <div class="tarjetas">
     @for (o of obras(); track o.slug) {
       <a class="tarjeta" [routerLink]="o.ruta">
-        <img [src]="o.foto" alt="" loading="lazy" />
+        <img [appFoto]="o.foto" alt="" loading="lazy" />
         <h2>{{ o.nombre }}</h2>
       </a>
     }

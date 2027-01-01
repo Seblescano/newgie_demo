@@ -10,7 +10,7 @@
 @for (v of vista(); track v.obra.slug) {
   <main>
   <section class="portada">
-    <img [src]="portada(v.obra)" [style.object-position]="enfoque(v.obra)" [alt]="v.obra.title" fetchpriority="high" />
+    <img [appFoto]="portada(v.obra)" [style.object-position]="enfoque(v.obra)" [alt]="v.obra.title" enCelular="200vw" fetchpriority="high" />
     <div class="portada-panel">
       <h1>{{ v.obra.title }}</h1>
     </div>
@@ -28,7 +28,7 @@
   </section>
 
   <a class="siguiente" [routerLink]="ruta(v.siguiente.slug)">
-    <img [src]="portada(v.siguiente)" [style.object-position]="enfoque(v.siguiente)" alt="" loading="lazy" />
+    <img [appFoto]="portada(v.siguiente)" enCelular="200vw" [style.object-position]="enfoque(v.siguiente)" alt="" loading="lazy" />
     <span class="siguiente-texto"><small>Siguiente obra</small>{{ v.siguiente.title }}</span>
   </a>
 

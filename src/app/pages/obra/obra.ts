@@ -8,10 +8,11 @@ import { Ficha } from '../../shared/ficha/ficha';
 import { Galeria } from '../../shared/galeria/galeria';
 import { Pie } from '../../shared/pie/pie';
 import { enfoqueObra, fotosObra, portadaObra, rutaObra } from '../../core/obras';
+import { Foto } from '../../shared/directives/foto';
 
 @Component({
   selector: 'app-obra',
-  imports: [Cotizar, Ficha, Galeria, Pie, RouterLink],
+  imports: [Foto, Cotizar, Ficha, Galeria, Pie, RouterLink],
   templateUrl: './obra.html',
   styleUrls: ['../../shared/base.css', './obra-comun.css', './obra.css'],
 })

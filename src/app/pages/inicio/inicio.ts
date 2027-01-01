@@ -6,10 +6,11 @@ import { Cotizar } from '../../shared/cotizar/cotizacion';
 import { Ficha } from '../../shared/ficha/ficha';
 import { Pie } from '../../shared/pie/pie';
 import { Resenas } from '../../shared/resenas/resenas';
+import { Foto } from '../../shared/directives/foto';
 
 @Component({
   selector: 'app-inicio',
-  imports: [Abanico, Cotizar, Ficha, Pie, Resenas, Reveal, RouterLink],
+  imports: [Foto, Abanico, Cotizar, Ficha, Pie, Resenas, Reveal, RouterLink],
   templateUrl: './inicio.html',
   styleUrls: ['../../shared/base.css', './inicio.css'],
 })

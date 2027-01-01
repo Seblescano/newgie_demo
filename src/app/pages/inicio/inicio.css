@@ -2,7 +2,9 @@
 .portada { height: calc(100svh - var(--barra)); min-height: 540px; }
 .portada-panel { padding-right: 0; padding-bottom: clamp(40px, 7svh, 96px); }
 .portada h1 { font-size: clamp(3rem, min(5.9vw, 12svh), 11rem); line-height: 1.12; }
-.portada p { max-width: min(25em, 44vw); font-size: clamp(1.15rem, 1.35vw, 1.7rem); }
+.portada p { text-wrap: balance; max-width: min(25em, 44vw); font-size: clamp(1.15rem, 1.35vw, 1.7rem); }
+.portada .respaldo { margin-bottom: 0; color: #fff; font-weight: 500; }
+.portada .respaldo + p { margin-top: 10px; }
 .portada .boton { font-size: clamp(1.05rem, 1.1vw, 1.4rem); }
 @media (min-width: 801px) { .portada > img { width: 76%; } .portada-panel { clip-path: polygon(0 0, 50% 0, 100% 100%, 0 100%); } }
 

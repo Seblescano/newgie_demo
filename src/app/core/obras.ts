@@ -1,4 +1,4 @@
-import { Project, ProjectCategory } from './models/project.model';
+import type { Project, ProjectCategory } from './models/project.model';
 
 /** Fotos retocadas (luz, color y nitidez) que reemplazan a la original. */
 const RETOCADAS: Record<string, string> = {

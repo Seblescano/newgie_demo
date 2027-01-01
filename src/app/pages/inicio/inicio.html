@@ -15,10 +15,11 @@
 
 <main>
 <section class="portada">
-  <img src="/images/projects/interior2.jpeg" alt="Dormitorio con muebles a medida e iluminación en Gran Atlántida" fetchpriority="high" />
+  <img appFoto="/images/projects/interior2.jpeg" alt="Dormitorio con muebles a medida e iluminación en Gran Atlántida" enCelular="200vw" fetchpriority="high" />
   <div class="portada-panel">
     <h1>Electricidad<br />y obra,<br />bien hechas.</h1>
-    <p>Instalaciones, remodelaciones y obras nuevas para casas, hoteles y edificios en CABA y GBA.</p>
+    <p class="respaldo">Electricistas matriculados, con 30 años de experiencia sumada en el equipo.</p>
+    <p>Instalaciones, remodelaciones y obras nuevas en CABA y GBA.</p>
     <div class="botones">
       <button type="button" class="boton" appCotizar>Empezar un proyecto</button>
       <button type="button" class="boton borde" (click)="ir('obras')">Ver obras</button>
@@ -33,7 +34,7 @@
     <div class="caminos">
       @for (c of caminos; track c.id) {
         <article class="camino" appReveal>
-          <img [src]="'/images/obras/' + c.id + '.webp'" [alt]="'Trabajo de NewGie: ' + c.titulo" loading="lazy" />
+          <img [appFoto]="'/images/obras/' + c.id + '.webp'" [alt]="'Trabajo de NewGie: ' + c.titulo" loading="lazy" />
           <div>
           <p>{{ c.etiqueta }}</p>
           <h3>{{ c.titulo }}</h3>
@@ -53,8 +54,8 @@
 <section class="caso" id="atlantida">
   <div class="ancho caso-grid">
     <div class="fotos-caso">
-      <img src="/images/obras/vitral-terminado.jpeg" alt="El vitral encendido, visto entre las columnas del hall" loading="lazy" />
-      <img src="/images/obras/vitral-en-obra.jpeg" alt="Una persona con casco trabaja en el vitral durante la obra" loading="lazy" />
+      <img appFoto="/images/obras/vitral-terminado.jpeg" alt="El vitral encendido, visto entre las columnas del hall" loading="lazy" />
+      <img appFoto="/images/obras/vitral-en-obra.jpeg" alt="Una persona con casco trabaja en el vitral durante la obra" loading="lazy" />
     </div>
     <div>
       <h2>Gran Atlántida</h2>

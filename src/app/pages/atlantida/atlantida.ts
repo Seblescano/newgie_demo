@@ -5,10 +5,11 @@ import { Cotizar } from '../../shared/cotizar/cotizacion';
 import { Ficha } from '../../shared/ficha/ficha';
 import { Galeria } from '../../shared/galeria/galeria';
 import { Pie } from '../../shared/pie/pie';
+import { Foto } from '../../shared/directives/foto';
 
 @Component({
   selector: 'app-atlantida',
-  imports: [Cotizar, Ficha, Galeria, Pie, RouterLink],
+  imports: [Foto, Cotizar, Ficha, Galeria, Pie, RouterLink],
   templateUrl: './atlantida.html',
   styleUrls: ['../../shared/base.css', '../obra/obra-comun.css', './atlantida.css'],
 })

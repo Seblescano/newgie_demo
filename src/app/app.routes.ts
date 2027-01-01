@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
+import { PAGINAS } from './core/paginas';
 import { DataService } from './core/services/data';
 
 /** Direcciones del sitio publicado (/projects/p1…) y la obra que les corresponde. */
@@ -21,17 +22,17 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    title: 'NewGie | Electricistas matriculados, remodelaciones y construcción',
+    title: PAGINAS[''].titulo,
     loadComponent: () => import('./pages/inicio/inicio').then((m) => m.Inicio),
   },
   {
     path: 'nosotros',
-    title: 'Nosotros | NewGie',
+    title: PAGINAS.nosotros.titulo,
     loadComponent: () => import('./pages/nosotros/nosotros').then((m) => m.Nosotros),
   },
   {
     path: 'obras',
-    title: 'Obras | NewGie',
+    title: PAGINAS.obras.titulo,
     loadComponent: () => import('./pages/obras/obras').then((m) => m.Obras),
   },
   {
@@ -47,17 +48,17 @@ export const routes: Routes = [
   },
   {
     path: 'contacto',
-    title: 'Contacto | NewGie',
+    title: PAGINAS.contacto.titulo,
     loadComponent: () => import('./pages/contacto/contacto').then((m) => m.Contacto),
   },
   {
     path: 'politica-de-privacidad',
-    title: 'Política de privacidad | NewGie',
+    title: PAGINAS['politica-de-privacidad'].titulo,
     loadComponent: () => import('./pages/legal/legal').then((m) => m.Legal),
   },
   {
     path: 'terminos',
-    title: 'Términos de servicio | NewGie',
+    title: PAGINAS.terminos.titulo,
     loadComponent: () => import('./pages/legal/legal').then((m) => m.Legal),
   },
 
